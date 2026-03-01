@@ -1,14 +1,27 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import GiggoNavbar from "@/components/GiggoNavbar";
+import GiggoHero from "@/components/GiggoHero";
+import GiggoStats from "@/components/GiggoStats";
+import GiggoFeatures from "@/components/GiggoFeatures";
+import GiggoHowItWorks from "@/components/GiggoHowItWorks";
+import GiggoMobile from "@/components/GiggoMobile";
+import GiggoMediaKit from "@/components/GiggoMediaKit";
+import GiggoFAQ from "@/components/GiggoFAQ";
+import GiggoCTA from "@/components/GiggoCTA";
+import GiggoFooter from "@/components/GiggoFooter";
 
-const Index = () => {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
-  );
-};
+const Index = () => (
+  <div className="min-h-screen bg-background">
+    <GiggoNavbar />
+    <GiggoHero />
+    <GiggoStats />
+    <GiggoFeatures />
+    <GiggoHowItWorks />
+    <GiggoMobile />
+    <GiggoMediaKit />
+    <GiggoFAQ />
+    <GiggoCTA />
+    <GiggoFooter />
+  </div>
+);
 
 export default Index;
