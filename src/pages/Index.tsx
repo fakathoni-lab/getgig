@@ -3,8 +3,8 @@ import GiggoHero from "@/components/GiggoHero";
 import GiggoStats from "@/components/GiggoStats";
 import GiggoFeatures from "@/components/GiggoFeatures";
 import GiggoHowItWorks from "@/components/GiggoHowItWorks";
-import GiggoMobile from "@/components/GiggoMobile";
-import GiggoMediaKit from "@/components/GiggoMediaKit";
+import GiggoCreatorPerks from "@/components/GiggoCreatorPerks";
+import GiggoTestimonials from "@/components/GiggoTestimonials";
 import GiggoFAQ from "@/components/GiggoFAQ";
 import GiggoCTA from "@/components/GiggoCTA";
 import GiggoFooter from "@/components/GiggoFooter";
@@ -16,8 +16,8 @@ const Index = () => (
     <GiggoStats />
     <GiggoFeatures />
     <GiggoHowItWorks />
-    <GiggoMobile />
-    <GiggoMediaKit />
+    <GiggoCreatorPerks />
+    <GiggoTestimonials />
     <GiggoFAQ />
     <GiggoCTA />
     <GiggoFooter />
