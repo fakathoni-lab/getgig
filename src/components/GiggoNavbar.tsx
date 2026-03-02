@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 const GiggoNavbar = () => {
   const [open, setOpen] = useState(false);
