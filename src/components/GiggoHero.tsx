@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 const GiggoHero = () => {
   const { t } = useTranslation("landing");
+  const navigate = useNavigate();
   const stats = t("hero.stats", { returnObjects: true }) as Array<{ icon: string; label: string }>;
 
   return (
