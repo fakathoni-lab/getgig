@@ -44,6 +44,30 @@ const AppContent = () => {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/dashboard/campaigns/new"
+          element={
+            <ProtectedRoute requireRole="brand">
+              <CreateCampaign />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/discover"
+          element={
+            <ProtectedRoute requireRole="brand">
+              <CreatorDiscovery />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/campaigns"
+          element={
+            <ProtectedRoute requireRole="creator">
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
