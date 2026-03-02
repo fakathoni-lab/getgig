@@ -1,4 +1,8 @@
+import { useTranslation } from "react-i18next";
+
 const GiggoFooter = () => {
+  const { t } = useTranslation("landing");
+
   return (
     <footer className="trust-dark py-16 px-4">
       <div className="container mx-auto">
@@ -6,7 +10,7 @@ const GiggoFooter = () => {
           <div className="col-span-2 md:col-span-1">
             <p className="text-xl font-extrabold text-white mb-3">Giggo</p>
             <p className="text-sm text-white/50 leading-relaxed mb-5">
-              Infrastruktur Ekonomi Kreator Asia Tenggara
+              {t("footer.tagline")}
             </p>
             <div className="flex gap-3">
               {["Instagram", "TikTok", "LinkedIn"].map((s) => (
@@ -22,27 +26,27 @@ const GiggoFooter = () => {
           </div>
 
           <div>
-            <p className="font-semibold text-white text-sm mb-4">Produk</p>
+            <p className="font-semibold text-white text-sm mb-4">{t("footer.product")}</p>
             <ul className="space-y-2 text-sm text-white/50">
-              <li><a href="#" className="hover:text-primary transition-colors">Untuk Brand</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Untuk Kreator</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Harga</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">API & Developer</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">{t("footer.product_brand")}</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">{t("footer.product_creator")}</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">{t("footer.product_pricing")}</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">{t("footer.product_api")}</a></li>
             </ul>
           </div>
 
           <div>
-            <p className="font-semibold text-white text-sm mb-4">Perusahaan</p>
+            <p className="font-semibold text-white text-sm mb-4">{t("footer.company")}</p>
             <ul className="space-y-2 text-sm text-white/50">
-              <li><a href="#" className="hover:text-primary transition-colors">Tentang Giggo</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Blog</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Karir</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Press Kit</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">{t("footer.company_about")}</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">{t("footer.company_blog")}</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">{t("footer.company_careers")}</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">{t("footer.company_press")}</a></li>
             </ul>
           </div>
 
           <div>
-            <p className="font-semibold text-white text-sm mb-4">Kontak</p>
+            <p className="font-semibold text-white text-sm mb-4">{t("footer.contact")}</p>
             <ul className="space-y-2 text-sm text-white/50">
               <li>halo@giggo.id</li>
               <li>
@@ -58,10 +62,10 @@ const GiggoFooter = () => {
         </div>
 
         <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-white/40">© 2026 Giggo. All rights reserved.</p>
+          <p className="text-xs text-white/40">{t("footer.copyright")}</p>
           <div className="flex gap-4 text-xs text-white/40">
-            <a href="#" className="hover:text-primary transition-colors">Kebijakan Privasi</a>
-            <a href="#" className="hover:text-primary transition-colors">Syarat & Ketentuan</a>
+            <a href="#" className="hover:text-primary transition-colors">{t("footer.privacy")}</a>
+            <a href="#" className="hover:text-primary transition-colors">{t("footer.terms")}</a>
           </div>
         </div>
       </div>
