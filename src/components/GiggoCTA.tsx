@@ -31,6 +31,7 @@ const GiggoCTA = () => {
             size="lg"
             variant="secondary"
             className="rounded-full px-10 py-7 text-base font-bold bg-white text-primary hover:bg-white/90 relative z-10"
+            onClick={() => navigate("/signup")}
           >
             {t("cta.button")}
           </Button>

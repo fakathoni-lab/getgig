@@ -46,7 +46,7 @@ const GiggoFeatures = () => {
           viewport={{ once: true }}
           className="text-center mt-12"
         >
-          <Button size="lg" className="rounded-full px-8 py-6 font-bold gap-2">
+          <Button size="lg" className="rounded-full px-8 py-6 font-bold gap-2" onClick={() => navigate("/signup")}>
             {t("features.cta")} <ArrowRight size={18} />
           </Button>
         </motion.div>
