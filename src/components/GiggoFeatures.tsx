@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 const GiggoFeatures = () => {
   const { t } = useTranslation("landing");
+  const navigate = useNavigate();
   const features = t("features.items", { returnObjects: true }) as Array<{ num: string; icon: string; title: string; desc: string }>;
 
   return (
