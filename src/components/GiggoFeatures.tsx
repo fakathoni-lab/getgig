@@ -1,16 +1,12 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const features = [
-  { num: "01", icon: "🤖", title: "AI Smart Matchmaking", desc: "Temukan kreator yang benar-benar cocok berdasarkan konten, brand affinity, dan data performa — bukan sekadar follower count." },
-  { num: "02", icon: "📜", title: "Digital Contract Otomatis", desc: "Kontrak kampanye terbuat otomatis, terdokumentasi, dan legally enforceable. Tidak ada lagi 'kesepakatan WhatsApp'." },
-  { num: "03", icon: "💳", title: "Escrow & Bayar Instan", desc: "Dana aman di escrow. Kreator dibayar 24–48 jam setelah deliverable disetujui. Terintegrasi QRIS, BCA, Mandiri, BNI, BRI." },
-  { num: "04", icon: "📈", title: "Dashboard Real-Time", desc: "Pantau views, engagement, dan completion rate lintas kreator. Laporan siap kirim ke C-suite dalam hitungan menit." },
-  { num: "05", icon: "🏆", title: "Trust Score 8 Dimensi", desc: "Setiap kreator dinilai dari 8 dimensi nyata — bukan rating bintang. Ini credit score-nya creator economy Indonesia." },
-];
+import { useTranslation } from "react-i18next";
 
 const GiggoFeatures = () => {
+  const { t } = useTranslation("landing");
+  const features = t("features.items", { returnObjects: true }) as Array<{ num: string; icon: string; title: string; desc: string }>;
+
   return (
     <section id="fitur" className="py-24 px-4 relative overflow-hidden">
       <div className="decorative-circle w-80 h-80 -left-32 top-1/3 opacity-30" />
@@ -21,15 +17,13 @@ const GiggoFeatures = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">Solusi Giggo</p>
+          <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">{t("features.label")}</p>
           <h2 className="text-3xl md:text-5xl font-extrabold mb-4 text-foreground">
-            Satu Platform.
-            <br />Seluruh Kampanye.
+            {t("features.title_1")}
+            <br />{t("features.title_2")}
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Giggo bukan marketplace biasa. Ini adalah Creator Commerce OS —
-            infrastruktur end-to-end yang mengelola seluruh siklus kampanye
-            influencer dari satu tempat.
+            {t("features.subtitle")}
           </p>
         </motion.div>
 
@@ -51,7 +45,7 @@ const GiggoFeatures = () => {
           className="text-center mt-12"
         >
           <Button size="lg" className="rounded-full px-8 py-6 font-bold gap-2">
-            Coba Gratis Sekarang <ArrowRight size={18} />
+            {t("features.cta")} <ArrowRight size={18} />
           </Button>
         </motion.div>
       </div>

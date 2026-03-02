@@ -1,29 +1,10 @@
 import { motion } from "framer-motion";
-
-const painCards = [
-  {
-    icon: "😤",
-    title: "Kreator ghosting setelah DP masuk",
-    desc: "67% brand tidak punya cara objektif mengevaluasi kreator. Keputusan berdasarkan follower — bukan data performa nyata.",
-  },
-  {
-    icon: "⏰",
-    title: "Revisi 3x, kampanye molor 2 minggu",
-    desc: "38% kampanye pertama butuh lebih dari 2 revisi karena tidak ada sistem brief terstruktur.",
-  },
-  {
-    icon: "💸",
-    title: "Bayar di muka, tanpa jaminan deliver",
-    desc: "Tidak ada escrow, tidak ada proteksi. Brand bayar tanpa jaminan, kreator kerja tanpa kepastian dibayar.",
-  },
-  {
-    icon: "📊",
-    title: "Laporan baru jadi 2 minggu setelah selesai",
-    desc: "Brand habiskan 15–20 jam/bulan hanya untuk admin kampanye — tanpa satu proses pun yang terotomasi.",
-  },
-];
+import { useTranslation } from "react-i18next";
 
 const GiggoProblem = () => {
+  const { t } = useTranslation("landing");
+  const cards = t("problem.cards", { returnObjects: true }) as Array<{ icon: string; title: string; desc: string }>;
+
   return (
     <section className="py-24 px-4 section-alt relative overflow-hidden">
       <div className="decorative-circle w-64 h-64 -right-20 top-10 opacity-40" />
@@ -34,21 +15,19 @@ const GiggoProblem = () => {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">Masalah Yang Ada</p>
+          <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">{t("problem.label")}</p>
           <h2 className="text-3xl md:text-5xl font-extrabold mb-4 text-foreground">
-            Kamu Masih Kelola Kampanye
+            {t("problem.title_1")}
             <br />
-            Influencer Kayak Tahun 2015?
+            {t("problem.title_2")}
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            DM Instagram. WhatsApp. Spreadsheet. Transfer manual.
-            Lalu laporan PowerPoint seminggu kemudian.
-            Setiap langkah adalah titik kegagalan.
+            {t("problem.subtitle")}
           </p>
         </motion.div>
 
         <div className="grid sm:grid-cols-2 gap-6 mb-10">
-          {painCards.map((card, i) => (
+          {cards.map((card, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 30 }}
@@ -72,7 +51,7 @@ const GiggoProblem = () => {
           viewport={{ once: true }}
           className="text-center text-sm italic text-destructive"
         >
-          "Ini bukan masalah kreatornya. Ini masalah ketiadaan sistem."
+          "{t("problem.closing")}"
         </motion.p>
       </div>
     </section>

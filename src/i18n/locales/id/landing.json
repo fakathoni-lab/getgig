@@ -1,172 +1,203 @@
 {
   "nav": {
-    "home": "Beranda",
-    "about": "Tentang Kami",
+    "home": "Home",
+    "features": "Fitur",
     "how_it_works": "Cara Kerja",
-    "for_brands": "Untuk Brand?",
-    "login": "Masuk",
-    "signup": "Daftar Gratis"
+    "faq": "FAQ",
+    "login": "Login",
+    "signup": "Sign Up"
   },
   "hero": {
-    "badge": "🟢 EARLY ACCESS TERBUKA",
-    "headline_1": "Zero Followers?",
-    "headline_2": "No Problem.",
-    "subtitle": "Dapatkan bayaran dengan membuat konten UGC untuk brand terbaik Indonesia. Tidak perlu followers, tidak perlu pengalaman — cukup kreativitasmu.",
-    "cta": "Mulai Sekarang — Gratis",
-    "sub_cta": "Tanpa kartu kredit · Setup 2 menit · 100% gratis"
+    "app_store": "🍎 App Store",
+    "google_play": "▶ Google Play",
+    "headline_1": "Kampanye Influencer-mu",
+    "headline_2": "Harusnya Berjalan Sendiri.",
+    "subtitle_1": "Bukan lewat WhatsApp, spreadsheet, dan transferan manual.",
+    "subtitle_2": "Giggo menghubungkan brand dengan kreator terverifikasi —",
+    "subtitle_3": "dari AI matchmaking hingga pembayaran instan.",
+    "cta": "Mulai Gratis",
+    "social_proof": "500+ kreator sudah bergabung",
+    "stats": [
+      { "icon": "👥", "label": "500K+ Kreator Aktif" },
+      { "icon": "📈", "label": "Rp 11T Pasar RI" },
+      { "icon": "⚡", "label": "Pembayaran 24 Jam" }
+    ]
   },
-  "stats": {
-    "brands": "500+ Brand",
-    "brands_desc": "Siap kolaborasi",
-    "work": "Kerja Konsisten",
-    "work_desc": "Job baru setiap hari",
-    "rate": "Rp 250rb–500rb",
-    "rate_desc": "Per konten",
-    "inclusive": "Inklusif",
-    "inclusive_desc": "0 pengalaman dibutuhkan"
+  "problem": {
+    "label": "MASALAH YANG ADA",
+    "title_1": "Kamu Masih Kelola Kampanye",
+    "title_2": "Influencer Kayak Tahun 2015?",
+    "subtitle": "DM Instagram. WhatsApp. Spreadsheet. Transfer manual. Lalu laporan PowerPoint seminggu kemudian. Setiap langkah adalah titik kegagalan.",
+    "closing": "Ini bukan masalah kreatornya. Ini masalah ketiadaan sistem.",
+    "cards": [
+      {
+        "icon": "😤",
+        "title": "Kreator ghosting setelah DP masuk",
+        "desc": "67% brand tidak punya cara objektif mengevaluasi kreator. Keputusan berdasarkan follower — bukan data performa nyata."
+      },
+      {
+        "icon": "⏰",
+        "title": "Revisi 3x, kampanye molor 2 minggu",
+        "desc": "38% kampanye pertama butuh lebih dari 2 revisi karena tidak ada sistem brief terstruktur."
+      },
+      {
+        "icon": "💸",
+        "title": "Bayar di muka, tanpa jaminan deliver",
+        "desc": "Tidak ada escrow, tidak ada proteksi. Brand bayar tanpa jaminan, kreator kerja tanpa kepastian dibayar."
+      },
+      {
+        "icon": "📊",
+        "title": "Laporan baru jadi 2 minggu setelah selesai",
+        "desc": "Brand habiskan 15–20 jam/bulan hanya untuk admin kampanye — tanpa satu proses pun yang terotomasi."
+      }
+    ]
   },
   "features": {
-    "label": "Platform Lengkap",
-    "title": "Menghasilkan Uang Belum Pernah Semudah Ini",
-    "subtitle": "Semua yang kamu butuhkan untuk mulai menghasilkan dari konten — dalam satu dashboard.",
+    "label": "SOLUSI GIGGO",
+    "title_1": "Satu Platform.",
+    "title_2": "Seluruh Kampanye.",
+    "subtitle": "Giggo bukan marketplace biasa. Ini adalah Creator Commerce OS — infrastruktur end-to-end yang mengelola seluruh siklus kampanye influencer dari satu tempat.",
+    "cta": "Coba Gratis Sekarang",
     "items": [
-      {
-        "title": "Temukan Job Impianmu",
-        "desc": "Jelajahi ratusan brief dari brand ternama. Filter berdasarkan niche, budget, dan deadline — lalu lamar dalam 1 klik."
-      },
-      {
-        "title": "Kontrak Digital Otomatis",
-        "desc": "Tidak perlu nego manual. Sistem membuat kontrak yang melindungi kedua pihak, lengkap dengan deliverables dan timeline."
-      },
-      {
-        "title": "Pencairan QRIS Instan",
-        "desc": "Dana masuk dalam hitungan detik setelah konten disetujui. Tidak ada invoice 30 hari. Cairkan kapanpun."
-      },
-      {
-        "title": "Analitik Real-time",
-        "desc": "Pantau performa kontenmu — views, engagement, konversi — semua dalam satu layar yang mudah dipahami."
-      }
+      { "num": "01", "icon": "🤖", "title": "AI Smart Matchmaking", "desc": "Temukan kreator yang benar-benar cocok berdasarkan konten, brand affinity, dan data performa — bukan sekadar follower count." },
+      { "num": "02", "icon": "📜", "title": "Digital Contract Otomatis", "desc": "Kontrak kampanye terbuat otomatis, terdokumentasi, dan legally enforceable. Tidak ada lagi 'kesepakatan WhatsApp'." },
+      { "num": "03", "icon": "💳", "title": "Escrow & Bayar Instan", "desc": "Dana aman di escrow. Kreator dibayar 24–48 jam setelah deliverable disetujui. Terintegrasi QRIS, BCA, Mandiri, BNI, BRI." },
+      { "num": "04", "icon": "📈", "title": "Dashboard Real-Time", "desc": "Pantau views, engagement, dan completion rate lintas kreator. Laporan siap kirim ke C-suite dalam hitungan menit." },
+      { "num": "05", "icon": "🏆", "title": "Trust Score 8 Dimensi", "desc": "Setiap kreator dinilai dari 8 dimensi nyata — bukan rating bintang. Ini credit score-nya creator economy Indonesia." }
     ]
   },
   "how_it_works": {
-    "label": "Cara Kerja",
-    "title": "Dari Nol ke Cuan dalam 4 Langkah",
+    "label": "CARA KERJA",
+    "title_1": "Dari Nol ke Kampanye Live",
+    "title_2": "dalam 3 Langkah",
     "steps": [
-      {
-        "num": "01",
-        "title": "Jelajahi Job",
-        "desc": "Browse ratusan brief konten dari brand Indonesia dan internasional."
-      },
-      {
-        "num": "02",
-        "title": "Cek Pesan",
-        "desc": "Terima brief detail dan diskusikan langsung dengan brand melalui chat."
-      },
-      {
-        "num": "03",
-        "title": "Buat Konten",
-        "desc": "Film, edit, dan submit kontenmu sesuai brief. Sesimpel itu."
-      },
-      {
-        "num": "04",
-        "title": "Dapatkan Bayaran",
-        "desc": "Konten disetujui? Dana langsung masuk ke saldo QRIS-mu."
-      }
+      { "num": "1", "icon": "🔍", "title": "Temukan Kreator", "desc": "AI kami mencocokkan brand kamu dengan kreator yang paling relevan berdasarkan data — bukan feeling." },
+      { "num": "2", "icon": "✍️", "title": "Setujui & Kontrak", "desc": "Brief terstruktur, kontrak digital otomatis, escrow aktif. Semua terdokumentasi sebelum kreator mulai kerja." },
+      { "num": "3", "icon": "🚀", "title": "Pantau & Bayar", "desc": "Monitor kampanye real-time. Kreator selesai → kamu approve → pembayaran cair dalam 24 jam." }
     ]
   },
-  "perks": {
-    "label": "Keuntungan Kreator",
-    "title": "Kenapa Kreator Memilih Giggo?",
-    "items": [
-      {
-        "title": "Produk Gratis",
-        "desc": "Banyak brand mengirimkan produk gratis untuk kontenmu. Kamu buat konten, kamu simpan produknya."
-      },
-      {
-        "title": "Penghasilan Tambahan",
-        "desc": "Dari side hustle sampai full-time income. Kreator aktif menghasilkan Rp 5–15 juta per bulan."
-      },
-      {
-        "title": "Tanpa Pengalaman",
-        "desc": "Pemula atau pro, semua bisa mulai. Giggo menyediakan panduan dan template untuk setiap jenis konten."
-      },
-      {
-        "title": "Fleksibel 100%",
-        "desc": "Kerja dari mana saja, kapan saja. Tidak ada jam kerja, tidak ada kontrak eksklusif."
-      }
+  "benefits": {
+    "label": "MANFAAT NYATA",
+    "title_1": "Untuk Brand. Untuk Kreator.",
+    "title_2": "Untuk Semua.",
+    "tab_brand": "Untuk Brand ✓",
+    "tab_creator": "Untuk Kreator",
+    "brand": [
+      { "title": "Hemat 15–20 jam/bulan", "desc": "Semua admin kampanye terotomasi — dari matching hingga laporan." },
+      { "title": "Nol risiko ghosting", "desc": "Escrow aktif memastikan kreator baru dibayar setelah deliverable kamu setujui." },
+      { "title": "Pilih kreator dengan data, bukan feeling", "desc": "Trust Score 8 dimensi tersedia sebelum kamu hire satu pun kreator." },
+      { "title": "Laporan instan siap presentasi", "desc": "Dashboard real-time. Tidak perlu buat PowerPoint manual lagi." }
+    ],
+    "creator": [
+      { "title": "Dibayar dalam 24–48 jam", "desc": "Bukan 14–30 hari. Cash flow kamu akhirnya bisa diprediksi." },
+      { "title": "Kontrak digital yang melindungimu", "desc": "Legally enforceable. Bukan screenshot WhatsApp." },
+      { "title": "Bangun reputasi yang portable", "desc": "Trust Score berkembang setiap gig — aset karir nyata yang dibawa ke mana-mana." },
+      { "title": "Tahu berapa kamu seharusnya charge", "desc": "Revenue Intelligence Engine tunjukkan nilai pasar kamu berdasarkan data nyata." }
     ]
   },
   "testimonials": {
-    "label": "Kata Kreator",
-    "title": "Dengar dari Kreator Kami",
+    "label": "TESTIMONIAL",
+    "title": "Mereka Sudah Merasakannya.",
     "items": [
       {
-        "name": "Rina S.",
-        "role": "Beauty Creator",
-        "text": "Dalam 2 bulan pertama, saya sudah dapat 8 brand deal. Prosesnya gampang banget, tinggal lamar dan kerjain."
+        "quote": "Sebelum Giggo, 3 hari seminggu habis untuk follow up kreator dan buat laporan. Sekarang semua berjalan otomatis.",
+        "name": "Riani D.",
+        "role": "Brand Manager, FMCG Jakarta",
+        "initial": "R"
       },
       {
-        "name": "Andi K.",
-        "role": "Food Creator",
-        "text": "Pencairan instan itu game changer. Tidak perlu nunggu invoice lagi. Buat konten, di-approve, uang masuk."
+        "quote": "Saya pernah kena ghosting kreator setelah bayar DP Rp 15 juta. Dengan Giggo, itu tidak mungkin terjadi.",
+        "name": "Bima A.",
+        "role": "Founder, D2C Skincare Bandung",
+        "initial": "B"
       },
       {
-        "name": "Dina M.",
-        "role": "Lifestyle Creator",
-        "text": "Saya mulai dari 0 followers dan sudah menghasilkan Rp 8 juta bulan lalu. Giggo benar-benar membuka peluang."
+        "quote": "Revenue Intelligence Giggo buka mata saya — selama ini saya undercharge 40% dari nilai pasar.",
+        "name": "Indira K.",
+        "role": "Content Creator, 280K Followers",
+        "initial": "I"
       }
+    ],
+    "stats": [
+      { "value": "Rp 5M+", "label": "GMV per bulan (proyeksi)" },
+      { "value": "65%+", "label": "Creator retention 90-hari" },
+      { "value": "NPS 50+", "label": "Skor kepuasan brand" }
+    ]
+  },
+  "trust_tier": {
+    "label": "TRUST TIER SYSTEM",
+    "title_1": "Semakin Banyak Gig,",
+    "title_2": "Semakin Besar Peluangmu.",
+    "subtitle": "Setiap kreator di Giggo punya Trust Score yang berkembang. Brand pilih kreator berdasarkan data — kamu naik tier, kamu dapat lebih banyak.",
+    "brand_label": "Brand:",
+    "creator_label": "Kreator:",
+    "elite_badge": "ELITE",
+    "tiers": [
+      {
+        "name": "Bronze",
+        "icon": "🥉",
+        "criteria": "0–4 completed gigs",
+        "brand_benefit": "Akses basic marketplace",
+        "creator_benefit": "Onboarding path yang jelas"
+      },
+      {
+        "name": "Silver",
+        "icon": "🥈",
+        "criteria": "5+ gigs, rating 4.0+",
+        "brand_benefit": "Priority listing kreator",
+        "creator_benefit": "2x conversion rate"
+      },
+      {
+        "name": "Gold",
+        "icon": "🥇",
+        "criteria": "20+ gigs, 4.5+, <48h turnaround",
+        "brand_benefit": "'Recommended' tag",
+        "creator_benefit": "Premium campaign access"
+      },
+      {
+        "name": "Diamond",
+        "icon": "💎",
+        "criteria": "Elite, human-verified",
+        "brand_benefit": "Giggo Verified Seal",
+        "creator_benefit": "Revenue Intelligence + prioritas payout"
+      }
+    ]
+  },
+  "faq": {
+    "label": "FAQ",
+    "title": "Pertanyaan yang Sering Ditanyakan",
+    "items": [
+      { "q": "Apakah Giggo hanya untuk brand besar?", "a": "Tidak. Ada tier Starter yang gratis untuk semua skala — dari brand SME yang baru mulai hingga enterprise dengan puluhan kampanye per bulan." },
+      { "q": "Apakah kreator di Giggo sudah terverifikasi?", "a": "Ya. Setiap kreator melewati proses verifikasi dan mendapat Trust Score 8 dimensi yang diperbarui setiap kampanye selesai." },
+      { "q": "Bagaimana jika kreator tidak deliver?", "a": "Sistem escrow memastikan dana tidak cair sebelum deliverable kamu setujui. Dispute resolution terdokumentasi dari hari pertama." },
+      { "q": "Kreator yang sudah saya pakai bisa masuk Giggo?", "a": "Tentu. Kamu bisa invite kreator existing. Mereka dapat profil terverifikasi, kontrak digital, dan dibayar lebih cepat." },
+      { "q": "Berapa platform fee-nya?", "a": "5–10% dari GMV kampanye — jauh lebih rendah dari overhead agency konvensional yang bisa 30–50%." }
     ]
   },
   "cta": {
-    "title": "Siap Mulai Menghasilkan?",
-    "subtitle": "Bergabung dengan ribuan kreator Indonesia yang sudah memonetisasi kreativitas mereka. Daftar gratis hari ini.",
-    "button": "Daftar Gratis Sekarang",
-    "note": "Gratis selamanya · Tanpa kartu kredit · Batalkan kapanpun"
-  },
-  "faq": {
-    "title": "Pertanyaan yang Sering Ditanya",
-    "subtitle": "Masih ada pertanyaan?",
-    "contact": "Hubungi kami",
-    "items": [
-      {
-        "q": "Apakah Giggo benar-benar gratis?",
-        "a": "Ya. Pendaftaran 100% gratis. Giggo hanya mengambil biaya platform 5% saat kamu berhasil mendapatkan pembayaran."
-      },
-      {
-        "q": "Berapa lama proses pencairan dana?",
-        "a": "Instan — dalam hitungan detik via QRIS. Dana bisa ditarik ke rekening manapun, kapanpun."
-      },
-      {
-        "q": "Apakah saya perlu punya banyak followers?",
-        "a": "Tidak. Brand di Giggo mencari konten berkualitas, bukan jumlah followers. Siapapun bisa mulai."
-      },
-      {
-        "q": "Bagaimana sistem kontrak dengan brand?",
-        "a": "Giggo menyediakan kontrak digital otomatis yang melindungi kedua pihak. Semua transparan dan aman."
-      },
-      {
-        "q": "Apakah saya perlu pengalaman membuat konten?",
-        "a": "Tidak perlu. Giggo menyediakan panduan, template, dan brief detail untuk membantu kreator pemula."
-      }
-    ]
+    "title_1": "Kampanye influencer pertama",
+    "title_2": "yang benar-benar bekerja untukmu",
+    "title_3": "— dimulai hari ini.",
+    "subtitle": "Setiap hari tanpa Giggo adalah hari kampanyemu dikelola lewat chat dan transferan. Itu bisa berubah dalam 10 menit.",
+    "button": "Daftar Gratis Sekarang — Setup 10 Menit",
+    "note": "Tidak ada kartu kredit · Batalkan kapan saja"
   },
   "footer": {
-    "description": "Platform kreator terdepan di Indonesia. Hubungkan kreativitasmu dengan brand terbaik.",
+    "tagline": "Infrastruktur Ekonomi Kreator Asia Tenggara",
+    "product": "Produk",
+    "product_brand": "Untuk Brand",
+    "product_creator": "Untuk Kreator",
+    "product_pricing": "Harga",
+    "product_api": "API & Developer",
     "company": "Perusahaan",
-    "company_about": "Tentang Kami",
-    "company_careers": "Karier",
+    "company_about": "Tentang Giggo",
     "company_blog": "Blog",
+    "company_careers": "Karir",
     "company_press": "Press Kit",
-    "resources": "Sumber Daya",
-    "resources_help": "Pusat Bantuan",
-    "resources_guides": "Panduan Kreator",
-    "resources_api": "API Docs",
-    "resources_status": "Status",
-    "legal": "Legal",
-    "legal_privacy": "Kebijakan Privasi",
-    "legal_terms": "Syarat & Ketentuan",
-    "legal_cookies": "Kebijakan Cookie",
-    "copyright": "© 2026 Giggo. Hak cipta dilindungi."
+    "contact": "Kontak",
+    "copyright": "© 2026 Giggo. All rights reserved.",
+    "privacy": "Kebijakan Privasi",
+    "terms": "Syarat & Ketentuan"
   },
   "theme": {
     "toggle": "Ganti tema"

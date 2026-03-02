@@ -5,16 +5,12 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { motion } from "framer-motion";
-
-const faqItems = [
-  { q: "Apakah Giggo hanya untuk brand besar?", a: "Tidak. Ada tier Starter yang gratis untuk semua skala — dari brand SME yang baru mulai hingga enterprise dengan puluhan kampanye per bulan." },
-  { q: "Apakah kreator di Giggo sudah terverifikasi?", a: "Ya. Setiap kreator melewati proses verifikasi dan mendapat Trust Score 8 dimensi yang diperbarui setiap kampanye selesai." },
-  { q: "Bagaimana jika kreator tidak deliver?", a: "Sistem escrow memastikan dana tidak cair sebelum deliverable kamu setujui. Dispute resolution terdokumentasi dari hari pertama." },
-  { q: "Kreator yang sudah saya pakai bisa masuk Giggo?", a: "Tentu. Kamu bisa invite kreator existing. Mereka dapat profil terverifikasi, kontrak digital, dan dibayar lebih cepat." },
-  { q: "Berapa platform fee-nya?", a: "5–10% dari GMV kampanye — jauh lebih rendah dari overhead agency konvensional yang bisa 30–50%." },
-];
+import { useTranslation } from "react-i18next";
 
 const GiggoFAQ = () => {
+  const { t } = useTranslation("landing");
+  const faqItems = t("faq.items", { returnObjects: true }) as Array<{ q: string; a: string }>;
+
   return (
     <section id="faq" className="py-24 px-4">
       <div className="container mx-auto max-w-3xl">
@@ -24,8 +20,8 @@ const GiggoFAQ = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">FAQ</p>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-foreground">Pertanyaan yang Sering Ditanyakan</h2>
+          <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">{t("faq.label")}</p>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-foreground">{t("faq.title")}</h2>
         </motion.div>
 
         <Accordion type="single" collapsible className="space-y-3">

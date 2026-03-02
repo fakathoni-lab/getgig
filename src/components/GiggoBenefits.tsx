@@ -1,23 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
-
-const brandBenefits = [
-  { title: "Hemat 15–20 jam/bulan", desc: "Semua admin kampanye terotomasi — dari matching hingga laporan." },
-  { title: "Nol risiko ghosting", desc: "Escrow aktif memastikan kreator baru dibayar setelah deliverable kamu setujui." },
-  { title: "Pilih kreator dengan data, bukan feeling", desc: "Trust Score 8 dimensi tersedia sebelum kamu hire satu pun kreator." },
-  { title: "Laporan instan siap presentasi", desc: "Dashboard real-time. Tidak perlu buat PowerPoint manual lagi." },
-];
-
-const creatorBenefits = [
-  { title: "Dibayar dalam 24–48 jam", desc: "Bukan 14–30 hari. Cash flow kamu akhirnya bisa diprediksi." },
-  { title: "Kontrak digital yang melindungimu", desc: "Legally enforceable. Bukan screenshot WhatsApp." },
-  { title: "Bangun reputasi yang portable", desc: "Trust Score berkembang setiap gig — aset karir nyata yang dibawa ke mana-mana." },
-  { title: "Tahu berapa kamu seharusnya charge", desc: "Revenue Intelligence Engine tunjukkan nilai pasar kamu berdasarkan data nyata." },
-];
+import { useTranslation } from "react-i18next";
 
 const GiggoBenefits = () => {
   const [tab, setTab] = useState<"brand" | "creator">("brand");
+  const { t } = useTranslation("landing");
+
+  const brandBenefits = t("benefits.brand", { returnObjects: true }) as Array<{ title: string; desc: string }>;
+  const creatorBenefits = t("benefits.creator", { returnObjects: true }) as Array<{ title: string; desc: string }>;
   const items = tab === "brand" ? brandBenefits : creatorBenefits;
 
   return (
@@ -29,14 +20,13 @@ const GiggoBenefits = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">Manfaat Nyata</p>
+          <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">{t("benefits.label")}</p>
           <h2 className="text-3xl md:text-5xl font-extrabold text-foreground">
-            Untuk Brand. Untuk Kreator.
-            <br />Untuk Semua.
+            {t("benefits.title_1")}
+            <br />{t("benefits.title_2")}
           </h2>
         </motion.div>
 
-        {/* Tab switcher */}
         <div className="flex justify-center mb-10">
           <div className="inline-flex bg-muted rounded-full p-1">
             <button
@@ -47,7 +37,7 @@ const GiggoBenefits = () => {
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Untuk Brand ✓
+              {t("benefits.tab_brand")}
             </button>
             <button
               onClick={() => setTab("creator")}
@@ -57,7 +47,7 @@ const GiggoBenefits = () => {
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Untuk Kreator
+              {t("benefits.tab_creator")}
             </button>
           </div>
         </div>

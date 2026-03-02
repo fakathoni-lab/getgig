@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 const GiggoCTA = () => {
+  const { t } = useTranslation("landing");
+
   return (
     <section className="py-24 px-4">
       <div className="container mx-auto max-w-4xl">
@@ -15,23 +18,22 @@ const GiggoCTA = () => {
           <div className="absolute w-40 h-40 rounded-full bg-white/5 bottom-0 -left-10 blur-xl" />
 
           <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-white relative z-10 leading-tight">
-            Kampanye influencer pertama
-            <br />yang benar-benar bekerja untukmu
-            <br />— dimulai hari ini.
+            {t("cta.title_1")}
+            <br />{t("cta.title_2")}
+            <br />{t("cta.title_3")}
           </h2>
           <p className="text-white/80 mb-8 max-w-xl mx-auto relative z-10">
-            Setiap hari tanpa Giggo adalah hari kampanyemu
-            dikelola lewat chat dan transferan. Itu bisa berubah dalam 10 menit.
+            {t("cta.subtitle")}
           </p>
           <Button
             size="lg"
             variant="secondary"
             className="rounded-full px-10 py-7 text-base font-bold bg-white text-primary hover:bg-white/90 relative z-10"
           >
-            Daftar Gratis Sekarang — Setup 10 Menit
+            {t("cta.button")}
           </Button>
           <p className="text-white/60 text-xs mt-6 relative z-10">
-            Tidak ada kartu kredit · Batalkan kapan saja
+            {t("cta.note")}
           </p>
         </motion.div>
       </div>
