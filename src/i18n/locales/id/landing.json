@@ -1,0 +1,177 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang Kami",
+    "how_it_works": "Cara Kerja",
+    "for_brands": "Untuk Brand?",
+    "login": "Masuk",
+    "signup": "Daftar Gratis"
+  },
+  "hero": {
+    "badge": "🟢 EARLY ACCESS TERBUKA",
+    "headline_1": "Zero Followers?",
+    "headline_2": "No Problem.",
+    "subtitle": "Dapatkan bayaran dengan membuat konten UGC untuk brand terbaik Indonesia. Tidak perlu followers, tidak perlu pengalaman — cukup kreativitasmu.",
+    "cta": "Mulai Sekarang — Gratis",
+    "sub_cta": "Tanpa kartu kredit · Setup 2 menit · 100% gratis"
+  },
+  "stats": {
+    "brands": "500+ Brand",
+    "brands_desc": "Siap kolaborasi",
+    "work": "Kerja Konsisten",
+    "work_desc": "Job baru setiap hari",
+    "rate": "Rp 250rb–500rb",
+    "rate_desc": "Per konten",
+    "inclusive": "Inklusif",
+    "inclusive_desc": "0 pengalaman dibutuhkan"
+  },
+  "features": {
+    "label": "Platform Lengkap",
+    "title": "Menghasilkan Uang Belum Pernah Semudah Ini",
+    "subtitle": "Semua yang kamu butuhkan untuk mulai menghasilkan dari konten — dalam satu dashboard.",
+    "items": [
+      {
+        "title": "Temukan Job Impianmu",
+        "desc": "Jelajahi ratusan brief dari brand ternama. Filter berdasarkan niche, budget, dan deadline — lalu lamar dalam 1 klik."
+      },
+      {
+        "title": "Kontrak Digital Otomatis",
+        "desc": "Tidak perlu nego manual. Sistem membuat kontrak yang melindungi kedua pihak, lengkap dengan deliverables dan timeline."
+      },
+      {
+        "title": "Pencairan QRIS Instan",
+        "desc": "Dana masuk dalam hitungan detik setelah konten disetujui. Tidak ada invoice 30 hari. Cairkan kapanpun."
+      },
+      {
+        "title": "Analitik Real-time",
+        "desc": "Pantau performa kontenmu — views, engagement, konversi — semua dalam satu layar yang mudah dipahami."
+      }
+    ]
+  },
+  "how_it_works": {
+    "label": "Cara Kerja",
+    "title": "Dari Nol ke Cuan dalam 4 Langkah",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Jelajahi Job",
+        "desc": "Browse ratusan brief konten dari brand Indonesia dan internasional."
+      },
+      {
+        "num": "02",
+        "title": "Cek Pesan",
+        "desc": "Terima brief detail dan diskusikan langsung dengan brand melalui chat."
+      },
+      {
+        "num": "03",
+        "title": "Buat Konten",
+        "desc": "Film, edit, dan submit kontenmu sesuai brief. Sesimpel itu."
+      },
+      {
+        "num": "04",
+        "title": "Dapatkan Bayaran",
+        "desc": "Konten disetujui? Dana langsung masuk ke saldo QRIS-mu."
+      }
+    ]
+  },
+  "perks": {
+    "label": "Keuntungan Kreator",
+    "title": "Kenapa Kreator Memilih Giggo?",
+    "items": [
+      {
+        "title": "Produk Gratis",
+        "desc": "Banyak brand mengirimkan produk gratis untuk kontenmu. Kamu buat konten, kamu simpan produknya."
+      },
+      {
+        "title": "Penghasilan Tambahan",
+        "desc": "Dari side hustle sampai full-time income. Kreator aktif menghasilkan Rp 5–15 juta per bulan."
+      },
+      {
+        "title": "Tanpa Pengalaman",
+        "desc": "Pemula atau pro, semua bisa mulai. Giggo menyediakan panduan dan template untuk setiap jenis konten."
+      },
+      {
+        "title": "Fleksibel 100%",
+        "desc": "Kerja dari mana saja, kapan saja. Tidak ada jam kerja, tidak ada kontrak eksklusif."
+      }
+    ]
+  },
+  "testimonials": {
+    "label": "Kata Kreator",
+    "title": "Dengar dari Kreator Kami",
+    "items": [
+      {
+        "name": "Rina S.",
+        "role": "Beauty Creator",
+        "text": "Dalam 2 bulan pertama, saya sudah dapat 8 brand deal. Prosesnya gampang banget, tinggal lamar dan kerjain."
+      },
+      {
+        "name": "Andi K.",
+        "role": "Food Creator",
+        "text": "Pencairan instan itu game changer. Tidak perlu nunggu invoice lagi. Buat konten, di-approve, uang masuk."
+      },
+      {
+        "name": "Dina M.",
+        "role": "Lifestyle Creator",
+        "text": "Saya mulai dari 0 followers dan sudah menghasilkan Rp 8 juta bulan lalu. Giggo benar-benar membuka peluang."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Siap Mulai Menghasilkan?",
+    "subtitle": "Bergabung dengan ribuan kreator Indonesia yang sudah memonetisasi kreativitas mereka. Daftar gratis hari ini.",
+    "button": "Daftar Gratis Sekarang",
+    "note": "Gratis selamanya · Tanpa kartu kredit · Batalkan kapanpun"
+  },
+  "faq": {
+    "title": "Pertanyaan yang Sering Ditanya",
+    "subtitle": "Masih ada pertanyaan?",
+    "contact": "Hubungi kami",
+    "items": [
+      {
+        "q": "Apakah Giggo benar-benar gratis?",
+        "a": "Ya. Pendaftaran 100% gratis. Giggo hanya mengambil biaya platform 5% saat kamu berhasil mendapatkan pembayaran."
+      },
+      {
+        "q": "Berapa lama proses pencairan dana?",
+        "a": "Instan — dalam hitungan detik via QRIS. Dana bisa ditarik ke rekening manapun, kapanpun."
+      },
+      {
+        "q": "Apakah saya perlu punya banyak followers?",
+        "a": "Tidak. Brand di Giggo mencari konten berkualitas, bukan jumlah followers. Siapapun bisa mulai."
+      },
+      {
+        "q": "Bagaimana sistem kontrak dengan brand?",
+        "a": "Giggo menyediakan kontrak digital otomatis yang melindungi kedua pihak. Semua transparan dan aman."
+      },
+      {
+        "q": "Apakah saya perlu pengalaman membuat konten?",
+        "a": "Tidak perlu. Giggo menyediakan panduan, template, dan brief detail untuk membantu kreator pemula."
+      }
+    ]
+  },
+  "footer": {
+    "description": "Platform kreator terdepan di Indonesia. Hubungkan kreativitasmu dengan brand terbaik.",
+    "company": "Perusahaan",
+    "company_about": "Tentang Kami",
+    "company_careers": "Karier",
+    "company_blog": "Blog",
+    "company_press": "Press Kit",
+    "resources": "Sumber Daya",
+    "resources_help": "Pusat Bantuan",
+    "resources_guides": "Panduan Kreator",
+    "resources_api": "API Docs",
+    "resources_status": "Status",
+    "legal": "Legal",
+    "legal_privacy": "Kebijakan Privasi",
+    "legal_terms": "Syarat & Ketentuan",
+    "legal_cookies": "Kebijakan Cookie",
+    "copyright": "© 2026 Giggo. Hak cipta dilindungi."
+  },
+  "theme": {
+    "toggle": "Ganti tema"
+  },
+  "language": {
+    "switch": "Ganti bahasa"
+  }
+}

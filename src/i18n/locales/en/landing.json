@@ -1,0 +1,177 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "how_it_works": "How It Works",
+    "for_brands": "For Brands?",
+    "login": "Log In",
+    "signup": "Sign Up Free"
+  },
+  "hero": {
+    "badge": "🟢 EARLY ACCESS OPEN",
+    "headline_1": "Zero Followers?",
+    "headline_2": "No Problem.",
+    "subtitle": "Get paid creating UGC content for Indonesia's top brands. No followers needed, no experience required — just your creativity.",
+    "cta": "Get Started — It's Free",
+    "sub_cta": "No credit card · 2 min setup · 100% free"
+  },
+  "stats": {
+    "brands": "500+ Brands",
+    "brands_desc": "Ready to collaborate",
+    "work": "Consistent Work",
+    "work_desc": "New jobs every day",
+    "rate": "$15–35+",
+    "rate_desc": "Per content piece",
+    "inclusive": "Inclusive",
+    "inclusive_desc": "0 experience needed"
+  },
+  "features": {
+    "label": "Complete Platform",
+    "title": "Earning Has Never Been This Easy",
+    "subtitle": "Everything you need to start earning from content — in one dashboard.",
+    "items": [
+      {
+        "title": "Find Your Dream Job",
+        "desc": "Browse hundreds of briefs from top brands. Filter by niche, budget, and deadline — then apply in 1 click."
+      },
+      {
+        "title": "Automatic Digital Contracts",
+        "desc": "No manual negotiation. The system creates contracts that protect both parties, complete with deliverables and timeline."
+      },
+      {
+        "title": "Instant QRIS Payouts",
+        "desc": "Funds arrive in seconds after content is approved. No 30-day invoices. Withdraw anytime."
+      },
+      {
+        "title": "Real-time Analytics",
+        "desc": "Track your content performance — views, engagement, conversions — all in one easy-to-understand screen."
+      }
+    ]
+  },
+  "how_it_works": {
+    "label": "How It Works",
+    "title": "From Zero to Earning in 4 Steps",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Browse Jobs",
+        "desc": "Explore hundreds of content briefs from Indonesian and international brands."
+      },
+      {
+        "num": "02",
+        "title": "Check Messages",
+        "desc": "Receive detailed briefs and discuss directly with brands through chat."
+      },
+      {
+        "num": "03",
+        "title": "Create Content",
+        "desc": "Film, edit, and submit your content according to the brief. It's that simple."
+      },
+      {
+        "num": "04",
+        "title": "Get Paid",
+        "desc": "Content approved? Funds go straight to your QRIS balance."
+      }
+    ]
+  },
+  "perks": {
+    "label": "Creator Perks",
+    "title": "Why Creators Choose Giggo?",
+    "items": [
+      {
+        "title": "Free Products",
+        "desc": "Many brands send free products for your content. You create content, you keep the product."
+      },
+      {
+        "title": "Extra Earnings",
+        "desc": "From side hustle to full-time income. Active creators earn $300–1,000+ per month."
+      },
+      {
+        "title": "No Experience Needed",
+        "desc": "Beginner or pro, everyone can start. Giggo provides guides and templates for every content type."
+      },
+      {
+        "title": "100% Flexible",
+        "desc": "Work from anywhere, anytime. No fixed hours, no exclusive contracts."
+      }
+    ]
+  },
+  "testimonials": {
+    "label": "Creator Stories",
+    "title": "Hear From Our Creators",
+    "items": [
+      {
+        "name": "Rina S.",
+        "role": "Beauty Creator",
+        "text": "In my first 2 months, I landed 8 brand deals. The process is super easy — just apply and get to work."
+      },
+      {
+        "name": "Andi K.",
+        "role": "Food Creator",
+        "text": "Instant payouts are a game changer. No more waiting for invoices. Create content, get approved, money in."
+      },
+      {
+        "name": "Dina M.",
+        "role": "Lifestyle Creator",
+        "text": "I started with 0 followers and earned $500 last month. Giggo truly opens up opportunities."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to Start Earning?",
+    "subtitle": "Join thousands of Indonesian creators already monetizing their creativity. Sign up free today.",
+    "button": "Sign Up Free Now",
+    "note": "Free forever · No credit card · Cancel anytime"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Still have questions?",
+    "contact": "Contact us",
+    "items": [
+      {
+        "q": "Is Giggo really free?",
+        "a": "Yes. Registration is 100% free. Giggo only takes a 5% platform fee when you successfully get paid."
+      },
+      {
+        "q": "How fast are payouts?",
+        "a": "Instant — in seconds via QRIS. Funds can be withdrawn to any bank account, anytime."
+      },
+      {
+        "q": "Do I need a lot of followers?",
+        "a": "No. Brands on Giggo are looking for quality content, not follower count. Anyone can start."
+      },
+      {
+        "q": "How does the contract system work?",
+        "a": "Giggo provides automatic digital contracts that protect both parties. Everything is transparent and secure."
+      },
+      {
+        "q": "Do I need content creation experience?",
+        "a": "Not at all. Giggo provides guides, templates, and detailed briefs to help beginner creators."
+      }
+    ]
+  },
+  "footer": {
+    "description": "Indonesia's leading creator platform. Connect your creativity with the best brands.",
+    "company": "Company",
+    "company_about": "About Us",
+    "company_careers": "Careers",
+    "company_blog": "Blog",
+    "company_press": "Press Kit",
+    "resources": "Resources",
+    "resources_help": "Help Center",
+    "resources_guides": "Creator Guides",
+    "resources_api": "API Docs",
+    "resources_status": "Status",
+    "legal": "Legal",
+    "legal_privacy": "Privacy Policy",
+    "legal_terms": "Terms of Service",
+    "legal_cookies": "Cookie Policy",
+    "copyright": "© 2026 Giggo. All rights reserved."
+  },
+  "theme": {
+    "toggle": "Toggle theme"
+  },
+  "language": {
+    "switch": "Switch language"
+  }
+}
