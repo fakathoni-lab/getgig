@@ -2,9 +2,11 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 const GiggoFeatures = () => {
   const { t } = useTranslation("landing");
+  const navigate = useNavigate();
   const features = t("features.items", { returnObjects: true }) as Array<{ num: string; icon: string; title: string; desc: string }>;
 
   return (
@@ -44,7 +46,7 @@ const GiggoFeatures = () => {
           viewport={{ once: true }}
           className="text-center mt-12"
         >
-          <Button size="lg" className="rounded-full px-8 py-6 font-bold gap-2">
+          <Button size="lg" className="rounded-full px-8 py-6 font-bold gap-2" onClick={() => navigate("/signup")}>
             {t("features.cta")} <ArrowRight size={18} />
           </Button>
         </motion.div>

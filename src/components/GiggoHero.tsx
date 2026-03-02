@@ -2,9 +2,11 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 const GiggoHero = () => {
   const { t } = useTranslation("landing");
+  const navigate = useNavigate();
   const stats = t("hero.stats", { returnObjects: true }) as Array<{ icon: string; label: string }>;
 
   return (
@@ -57,7 +59,7 @@ const GiggoHero = () => {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="flex flex-col items-center gap-5"
         >
-          <Button size="lg" className="text-base px-10 py-7 rounded-full font-bold gap-2 glow-primary text-lg">
+          <Button size="lg" className="text-base px-10 py-7 rounded-full font-bold gap-2 glow-primary text-lg" onClick={() => navigate("/signup")}>
             {t("hero.cta")} <ArrowRight size={20} />
           </Button>
 

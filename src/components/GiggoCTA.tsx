@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 const GiggoCTA = () => {
   const { t } = useTranslation("landing");
+  const navigate = useNavigate();
 
   return (
     <section className="py-24 px-4">
@@ -29,6 +31,7 @@ const GiggoCTA = () => {
             size="lg"
             variant="secondary"
             className="rounded-full px-10 py-7 text-base font-bold bg-white text-primary hover:bg-white/90 relative z-10"
+            onClick={() => navigate("/signup")}
           >
             {t("cta.button")}
           </Button>
