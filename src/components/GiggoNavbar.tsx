@@ -45,10 +45,10 @@ const GiggoNavbar = () => {
         <div className="hidden md:flex items-center gap-2">
           <ThemeToggle />
           <LanguageSwitcher />
-          <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground ml-2">
+          <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground ml-2" onClick={() => navigate("/login")}>
             {t("nav.login")}
           </Button>
-          <Button size="sm" className="rounded-full px-5">
+          <Button size="sm" className="rounded-full px-5" onClick={() => navigate("/signup")}>
             {t("nav.signup")}
           </Button>
         </div>
