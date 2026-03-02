@@ -115,6 +115,110 @@ export type Database = {
           },
         ]
       }
+      creators: {
+        Row: {
+          completed_gigs: number | null
+          created_at: string
+          follower_count: number | null
+          hourly_rate: number | null
+          id: string
+          niche: string | null
+          platform: string | null
+          profile_id: string
+          tier: string | null
+          trust_score: number | null
+          updated_at: string
+        }
+        Insert: {
+          completed_gigs?: number | null
+          created_at?: string
+          follower_count?: number | null
+          hourly_rate?: number | null
+          id?: string
+          niche?: string | null
+          platform?: string | null
+          profile_id: string
+          tier?: string | null
+          trust_score?: number | null
+          updated_at?: string
+        }
+        Update: {
+          completed_gigs?: number | null
+          created_at?: string
+          follower_count?: number | null
+          hourly_rate?: number | null
+          id?: string
+          niche?: string | null
+          platform?: string | null
+          profile_id?: string
+          tier?: string | null
+          trust_score?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "creators_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          application_id: string
+          campaign_id: string
+          created_at: string
+          currency: string | null
+          escrow_status: string
+          funded_at: string | null
+          id: string
+          released_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount?: number
+          application_id: string
+          campaign_id: string
+          created_at?: string
+          currency?: string | null
+          escrow_status?: string
+          funded_at?: string | null
+          id?: string
+          released_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          application_id?: string
+          campaign_id?: string
+          created_at?: string
+          currency?: string | null
+          escrow_status?: string
+          funded_at?: string | null
+          id?: string
+          released_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null

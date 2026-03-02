@@ -13,6 +13,8 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import SelectRole from "./pages/SelectRole";
 import Dashboard from "./pages/Dashboard";
+import CreateCampaign from "./pages/CreateCampaign";
+import CreatorDiscovery from "./pages/CreatorDiscovery";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +40,30 @@ const AppContent = () => {
           path="/dashboard"
           element={
             <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/campaigns/new"
+          element={
+            <ProtectedRoute requireRole="brand">
+              <CreateCampaign />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/discover"
+          element={
+            <ProtectedRoute requireRole="brand">
+              <CreatorDiscovery />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/campaigns"
+          element={
+            <ProtectedRoute requireRole="creator">
               <Dashboard />
             </ProtectedRoute>
           }
