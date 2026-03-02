@@ -70,8 +70,8 @@ const GiggoNavbar = () => {
             </a>
           ))}
           <div className="flex gap-2 pt-2">
-            <Button variant="ghost" size="sm" className="flex-1">{t("nav.login")}</Button>
-            <Button size="sm" className="flex-1 rounded-full">{t("nav.signup")}</Button>
+            <Button variant="ghost" size="sm" className="flex-1" onClick={() => { setOpen(false); navigate("/login"); }}>{t("nav.login")}</Button>
+            <Button size="sm" className="flex-1 rounded-full" onClick={() => { setOpen(false); navigate("/signup"); }}>{t("nav.signup")}</Button>
           </div>
         </div>
       )}
