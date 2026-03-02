@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 const GiggoCTA = () => {
   const { t } = useTranslation("landing");
+  const navigate = useNavigate();
 
   return (
     <section className="py-24 px-4">
