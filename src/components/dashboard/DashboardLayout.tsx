@@ -79,7 +79,8 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
             <NotificationBell />
             <Button variant="ghost" size="sm" onClick={handleSignOut}>
               <LogOut className="h-4 w-4" />
-          </Button>
+            </Button>
+          </div>
         </header>
         {/* Mobile nav */}
         <nav className="md:hidden flex border-b border-border bg-card overflow-x-auto">
