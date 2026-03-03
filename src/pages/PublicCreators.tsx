@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
 import GiggoNavbar from "@/components/GiggoNavbar";
 import GiggoFooter from "@/components/GiggoFooter";
@@ -81,6 +82,17 @@ const PublicCreators = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Browse Verified UGC Creators | Giggo Marketplace</title>
+        <meta name="description" content="Discover top-rated, verified UGC creators for your brand campaigns. Filter by platform, niche, price, and trust tier. Start collaborating on Giggo today." />
+        <link rel="canonical" href="https://rapid-site-grab.lovable.app/creators" />
+        <meta property="og:title" content="Browse Verified UGC Creators | Giggo Marketplace" />
+        <meta property="og:description" content="Discover top-rated, verified UGC creators for your brand campaigns. Filter by platform, niche, price, and trust tier." />
+        <meta property="og:url" content="https://rapid-site-grab.lovable.app/creators" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:title" content="Browse Verified UGC Creators | Giggo Marketplace" />
+        <meta name="twitter:description" content="Discover top-rated, verified UGC creators for your brand campaigns. Filter by platform, niche, price, and trust tier." />
+      </Helmet>
       <GiggoNavbar />
 
       {/* Hero */}
