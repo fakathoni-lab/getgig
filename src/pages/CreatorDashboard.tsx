@@ -23,9 +23,9 @@ const CreatorDashboard = () => {
     queryFn: async () => {
       if (!profile?.id) return null;
       const { data } = await supabase
-        .from("creators")
+        .from("creator_profiles")
         .select("*")
-        .eq("profile_id", profile.id)
+        .eq("user_id", profile.id)
         .maybeSingle();
       return data;
     },
@@ -34,18 +34,18 @@ const CreatorDashboard = () => {
 
   // Get applications
   const { data: applications = [] } = useQuery({
-    queryKey: ["creator-applications", profile?.id],
+    queryKey: ["creator-applications", creator?.id],
     queryFn: async () => {
-      if (!profile?.id) return [];
+      if (!creator?.id) return [];
       const { data, error } = await supabase
         .from("campaign_applications")
-        .select("*, campaigns(title, budget, currency, deadline, status)")
-        .eq("creator_id", profile.id)
+        .select("*, campaigns(title, budget_total, currency, deadline, status)")
+        .eq("creator_id", creator.id)
         .order("created_at", { ascending: false });
       if (error) throw error;
       return data;
     },
-    enabled: !!profile?.id,
+    enabled: !!creator?.id,
   });
 
   // Get available campaigns
@@ -56,7 +56,7 @@ const CreatorDashboard = () => {
         .from("campaigns")
         .select("*")
         .eq("is_public", true)
-        .eq("status", "active")
+        .in("status", ["active", "open"])
         .order("created_at", { ascending: false })
         .limit(10);
       if (error) throw error;
@@ -69,9 +69,9 @@ const CreatorDashboard = () => {
 
   const stats = [
     { label: "Trust Score", value: creator ? Number(creator.trust_score).toFixed(1) : "0.0", icon: Star, color: "text-primary" },
-    { label: "Completed Gigs", value: creator?.completed_gigs || 0, icon: Briefcase, color: "text-primary" },
+    { label: "Trust Tier", value: creator?.trust_tier || "bronze", icon: DollarSign, color: "text-primary" },
     { label: "Active Deals", value: acceptedApps, icon: TrendingUp, color: "text-primary" },
-    { label: "Tier", value: creator?.tier || "Bronze", icon: DollarSign, color: "text-primary" },
+    { label: "Pending Apps", value: pendingApps, icon: Clock, color: "text-primary" },
   ];
 
   return (
@@ -147,11 +147,11 @@ const CreatorDashboard = () => {
                     <div key={campaign.id} className="p-3 rounded-xl border border-border hover:bg-accent/50 transition-colors">
                       <div className="flex items-center justify-between mb-1">
                         <p className="font-medium text-foreground truncate">{campaign.title}</p>
-                        {campaign.budget && (
+                        {campaign.budget_total ? (
                           <span className="text-sm font-semibold text-primary shrink-0 ml-2">
-                            Rp {Number(campaign.budget).toLocaleString("id-ID")}
+                            Rp {Number(campaign.budget_total).toLocaleString("id-ID")}
                           </span>
-                        )}
+                        ) : null}
                       </div>
                       <p className="text-sm text-muted-foreground line-clamp-1">{campaign.description || "No description"}</p>
                       {campaign.deadline && (
