@@ -13,6 +13,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import SelectRole from "./pages/SelectRole";
 import CreatorOnboarding from "./pages/CreatorOnboarding";
+import BrandOnboarding from "./pages/BrandOnboarding";
 import Dashboard from "./pages/Dashboard";
 import CreateCampaign from "./pages/CreateCampaign";
 import CreatorDiscovery from "./pages/CreatorDiscovery";
