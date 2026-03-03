@@ -32,9 +32,12 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
     <div className="min-h-screen bg-background flex">
       {/* Sidebar */}
       <aside className="w-64 border-r border-border bg-card hidden md:flex flex-col">
-        <div className="p-6 border-b border-border">
-          <Link to="/" className="text-xl font-extrabold text-primary">Giggo</Link>
-          <p className="text-xs text-muted-foreground capitalize mt-1">{role} account</p>
+        <div className="p-6 border-b border-border flex items-center justify-between">
+          <div>
+            <Link to="/" className="text-xl font-extrabold text-primary">Giggo</Link>
+            <p className="text-xs text-muted-foreground capitalize mt-1">{role} account</p>
+          </div>
+          <NotificationBell />
         </div>
         <nav className="flex-1 p-4 space-y-1">
           {navItems.map((item) => (
