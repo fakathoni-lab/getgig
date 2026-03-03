@@ -6,12 +6,12 @@ import { supabase } from "@/integrations/supabase/client";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import CampaignStepBrief, { type CampaignFormData } from "@/components/campaign/CampaignStepBrief";
+import CampaignStepBudget from "@/components/campaign/CampaignStepBudget";
+import CampaignStepRequirements from "@/components/campaign/CampaignStepRequirements";
+import CampaignStepReview from "@/components/campaign/CampaignStepReview";
 
 const steps = ["Brief", "Budget & Timeline", "Requirements", "Review"];
 
@@ -22,7 +22,6 @@ const CreateCampaign = () => {
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
 
-  // Get brand_profile id
   const { data: brandProfile } = useQuery({
     queryKey: ["brand-profile-for-campaign", profile?.id],
     queryFn: async () => {
@@ -37,16 +36,21 @@ const CreateCampaign = () => {
     enabled: !!profile?.id,
   });
 
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<CampaignFormData>({
     title: "",
     description: "",
     brief: "",
-    campaign_type: "ugc" as const,
+    campaign_type: "ugc",
     budget_total: "",
     budget_per_creator: "",
     currency: "IDR",
     deadline: "",
     is_public: true,
+    required_niche: [],
+    niche_input: "",
+    deliverables: [],
+    deliverable_input: "",
+    max_creators: "",
   });
 
   const update = (field: string, value: string | boolean) =>
@@ -65,15 +69,18 @@ const CreateCampaign = () => {
     setSubmitting(true);
     const { error } = await supabase.from("campaigns").insert({
       brand_id: brandProfile.id,
-      title: form.title,
+      title: form.title.trim(),
       description: form.description || null,
       brief: form.brief || null,
-      campaign_type: form.campaign_type,
+      campaign_type: form.campaign_type as any,
       budget_total: form.budget_total ? Number(form.budget_total) : 0,
       budget_per_creator: form.budget_per_creator ? Number(form.budget_per_creator) : 0,
       currency: form.currency,
       deadline: form.deadline || null,
       is_public: form.is_public,
+      required_niche: form.required_niche.length > 0 ? form.required_niche : [],
+      required_deliverables: form.deliverables.length > 0 ? form.deliverables : [],
+      max_creators: form.max_creators ? Number(form.max_creators) : 1,
       status: "draft" as const,
     });
     if (error) {
@@ -116,110 +123,11 @@ const CreateCampaign = () => {
             <CardTitle>{steps[step]}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            {step === 0 && (
-              <>
-                <div className="space-y-2">
-                  <Label htmlFor="title">Campaign Title *</Label>
-                  <Input id="title" placeholder="e.g. Summer Product Launch" value={form.title} onChange={(e) => update("title", e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="description">Description</Label>
-                  <Textarea id="description" placeholder="Short public description..." rows={3} value={form.description} onChange={(e) => update("description", e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="brief">Campaign Brief</Label>
-                  <Textarea id="brief" placeholder="Detailed brief for creators..." rows={5} value={form.brief} onChange={(e) => update("brief", e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Campaign Type</Label>
-                  <Select value={form.campaign_type} onValueChange={(v) => update("campaign_type", v)}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="ugc">UGC</SelectItem>
-                      <SelectItem value="review">Review</SelectItem>
-                      <SelectItem value="unboxing">Unboxing</SelectItem>
-                      <SelectItem value="tutorial">Tutorial</SelectItem>
-                      <SelectItem value="awareness">Awareness</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </>
-            )}
+            {step === 0 && <CampaignStepBrief form={form} update={update} />}
+            {step === 1 && <CampaignStepBudget form={form} update={update} />}
+            {step === 2 && <CampaignStepRequirements form={form} update={update} setForm={setForm} />}
+            {step === 3 && <CampaignStepReview form={form} />}
 
-            {step === 1 && (
-              <>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="budget_total">Total Budget</Label>
-                    <Input id="budget_total" type="number" placeholder="5000000" value={form.budget_total} onChange={(e) => update("budget_total", e.target.value)} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="budget_per_creator">Budget per Creator</Label>
-                    <Input id="budget_per_creator" type="number" placeholder="500000" value={form.budget_per_creator} onChange={(e) => update("budget_per_creator", e.target.value)} />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label>Currency</Label>
-                    <Select value={form.currency} onValueChange={(v) => update("currency", v)}>
-                      <SelectTrigger><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="IDR">IDR (Rupiah)</SelectItem>
-                        <SelectItem value="USD">USD</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="deadline">Deadline</Label>
-                    <Input id="deadline" type="date" value={form.deadline} onChange={(e) => update("deadline", e.target.value)} />
-                  </div>
-                </div>
-              </>
-            )}
-
-            {step === 2 && (
-              <div className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <input type="checkbox" id="public" checked={form.is_public} onChange={(e) => update("is_public", e.target.checked)} className="rounded border-border" />
-                  <Label htmlFor="public" className="text-sm text-muted-foreground">Make this campaign public (visible to all creators)</Label>
-                </div>
-              </div>
-            )}
-
-            {step === 3 && (
-              <div className="space-y-4">
-                <div className="rounded-xl bg-accent/50 p-4 space-y-2">
-                  <p className="text-sm text-muted-foreground">Title</p>
-                  <p className="font-semibold text-foreground">{form.title}</p>
-                </div>
-                {form.description && (
-                  <div className="rounded-xl bg-accent/50 p-4 space-y-2">
-                    <p className="text-sm text-muted-foreground">Description</p>
-                    <p className="text-foreground">{form.description}</p>
-                  </div>
-                )}
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-xl bg-accent/50 p-4 space-y-1">
-                    <p className="text-sm text-muted-foreground">Type</p>
-                    <p className="font-semibold text-foreground capitalize">{form.campaign_type}</p>
-                  </div>
-                  {form.budget_total && (
-                    <div className="rounded-xl bg-accent/50 p-4 space-y-1">
-                      <p className="text-sm text-muted-foreground">Total Budget</p>
-                      <p className="font-semibold text-foreground">{form.currency} {Number(form.budget_total).toLocaleString("id-ID")}</p>
-                    </div>
-                  )}
-                  {form.deadline && (
-                    <div className="rounded-xl bg-accent/50 p-4 space-y-1">
-                      <p className="text-sm text-muted-foreground">Deadline</p>
-                      <p className="font-semibold text-foreground">{form.deadline}</p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Navigation */}
             <div className="flex justify-between pt-4">
               {step > 0 ? (
                 <Button variant="outline" onClick={() => setStep(step - 1)}>
