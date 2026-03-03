@@ -60,12 +60,12 @@
     "subtitle": "Giggo replaces your agency, spreadsheets, and manual workflows with a single platform built for performance-driven UGC at scale.",
     "cta": "Start Building Campaigns",
     "items": [
-      { "icon": "search", "title": "Creator Discovery & Matching", "desc": "Source vetted creators by niche, performance history, and brand fit. AI-powered matching delivers top candidates in minutes — not weeks of outreach." },
-      { "icon": "dashboard", "title": "Campaign Management Hub", "desc": "Run multiple campaigns from one dashboard. Track timelines, deliverables, and creator status across every active project in real time." },
-      { "icon": "fileText", "title": "Brief & Workflow Automation", "desc": "Standardize briefs, auto-generate contracts, and enforce deadlines. Every campaign follows a repeatable, quality-controlled process." },
-      { "icon": "barChart", "title": "Performance Analytics", "desc": "Measure ROAS, engagement rates, and content performance per creator. Export C-suite-ready reports in one click." },
-      { "icon": "shield", "title": "Secure Licensing & Escrow", "desc": "Content rights are documented from day one. Escrow protects both sides — creators get paid on approval, brands get guaranteed delivery." },
-      { "icon": "zap", "title": "48-Hour Content Delivery", "desc": "Structured workflows and deadline enforcement mean you get production-ready UGC in 48 hours — not 2–3 weeks." }
+      { "icon": "search", "title": "Creator Discovery & Matching", "desc": "Source vetted creators by niche, performance history, and brand fit. AI-powered matching delivers top candidates in minutes — not weeks of outreach.", "metric": "8-dimension Trust Score" },
+      { "icon": "dashboard", "title": "Campaign Management Hub", "desc": "Run multiple campaigns from one dashboard. Track timelines, deliverables, and creator status across every active project in real time.", "metric": "Unlimited campaigns" },
+      { "icon": "fileText", "title": "Brief & Workflow Automation", "desc": "Standardize briefs, auto-generate contracts, and enforce deadlines. Every campaign follows a repeatable, quality-controlled process.", "metric": "70% less admin time" },
+      { "icon": "barChart", "title": "Performance Analytics", "desc": "Measure ROAS, engagement rates, and content performance per creator. Export C-suite-ready reports in one click.", "metric": "3.2x avg. ROAS lift" },
+      { "icon": "shield", "title": "Secure Licensing & Escrow", "desc": "Content rights are documented from day one. Escrow protects both sides — creators get paid on approval, brands get guaranteed delivery.", "metric": "100% payment protection" },
+      { "icon": "zap", "title": "48-Hour Content Delivery", "desc": "Structured workflows and deadline enforcement mean you get production-ready UGC in 48 hours — not 2–3 weeks.", "metric": "48h turnaround" }
     ]
   },
   "how_it_works": {
