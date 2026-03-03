@@ -11,6 +11,8 @@ import { Link } from "react-router-dom";
 const statusColors: Record<string, string> = {
   draft: "bg-muted text-muted-foreground",
   active: "bg-primary/10 text-primary",
+  open: "bg-primary/10 text-primary",
+  in_progress: "bg-accent text-accent-foreground",
   paused: "bg-accent text-accent-foreground",
   completed: "bg-secondary text-secondary-foreground",
   cancelled: "bg-destructive/10 text-destructive",
@@ -19,25 +21,40 @@ const statusColors: Record<string, string> = {
 const BrandDashboard = () => {
   const { profile } = useAuth();
 
-  const { data: campaigns = [], isLoading } = useQuery({
-    queryKey: ["brand-campaigns", profile?.id],
+  // First fetch brand_profile to get brand_id
+  const { data: brandProfile } = useQuery({
+    queryKey: ["brand-profile", profile?.id],
     queryFn: async () => {
-      if (!profile?.id) return [];
-      const { data, error } = await supabase
-        .from("campaigns")
+      if (!profile?.id) return null;
+      const { data } = await supabase
+        .from("brand_profiles")
         .select("*")
-        .eq("brand_id", profile.id)
-        .order("created_at", { ascending: false });
-      if (error) throw error;
+        .eq("user_id", profile.id)
+        .maybeSingle();
       return data;
     },
     enabled: !!profile?.id,
   });
 
-  const { data: applicationCounts = {} } = useQuery({
-    queryKey: ["brand-app-counts", profile?.id],
+  const { data: campaigns = [], isLoading } = useQuery({
+    queryKey: ["brand-campaigns", brandProfile?.id],
     queryFn: async () => {
-      if (!profile?.id) return {};
+      if (!brandProfile?.id) return [];
+      const { data, error } = await supabase
+        .from("campaigns")
+        .select("*")
+        .eq("brand_id", brandProfile.id)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!brandProfile?.id,
+  });
+
+  const { data: applicationCounts = {} } = useQuery({
+    queryKey: ["brand-app-counts", brandProfile?.id],
+    queryFn: async () => {
+      if (!brandProfile?.id) return {};
       const campaignIds = campaigns.map((c) => c.id);
       if (campaignIds.length === 0) return {};
       const { data, error } = await supabase
@@ -54,8 +71,8 @@ const BrandDashboard = () => {
     enabled: campaigns.length > 0,
   });
 
-  const activeCampaigns = campaigns.filter((c) => c.status === "active").length;
-  const totalBudget = campaigns.reduce((sum, c) => sum + (Number(c.budget) || 0), 0);
+  const activeCampaigns = campaigns.filter((c) => c.status === "active" || c.status === "open").length;
+  const totalBudget = campaigns.reduce((sum, c) => sum + (Number(c.budget_total) || 0), 0);
   const totalApps = Object.values(applicationCounts).reduce((sum: number, c) => sum + (c as number), 0);
 
   const stats = [
@@ -139,11 +156,11 @@ const BrandDashboard = () => {
                       <Badge variant="secondary" className={statusColors[campaign.status] || ""}>
                         {campaign.status}
                       </Badge>
-                      {campaign.budget && (
+                      {campaign.budget_total ? (
                         <span className="text-sm font-medium text-foreground hidden md:block">
-                          Rp {Number(campaign.budget).toLocaleString("id-ID")}
+                          Rp {Number(campaign.budget_total).toLocaleString("id-ID")}
                         </span>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 ))}

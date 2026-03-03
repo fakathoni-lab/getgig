@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import type { Database } from "@/integrations/supabase/types";
 
 type AppRole = "brand" | "creator";
 
@@ -59,7 +58,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(session?.user ?? null);
 
         if (session?.user) {
-          // Defer data fetching to avoid Supabase deadlock
           setTimeout(async () => {
             const [r, p] = await Promise.all([
               fetchRole(session.user.id),
@@ -123,14 +121,30 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const setRole = async (newRole: AppRole) => {
     if (!user) return { error: new Error("Not authenticated") };
+    
+    // Insert into user_roles table
     const { error } = await supabase.from("user_roles").insert({
       user_id: user.id,
       role: newRole,
     });
-    if (!error) {
-      setRoleState(newRole);
+    if (error) return { error };
+
+    // Also update profiles.user_role
+    await supabase.from("profiles").update({ user_role: newRole }).eq("user_id", user.id);
+
+    // Create the corresponding sub-profile
+    const profileData = await fetchProfile(user.id);
+    if (profileData) {
+      if (newRole === "brand") {
+        await supabase.from("brand_profiles").insert({ user_id: profileData.id });
+      } else {
+        await supabase.from("creator_profiles").insert({ user_id: profileData.id });
+      }
     }
-    return { error };
+
+    setRoleState(newRole);
+    setProfile(profileData);
+    return { error: null };
   };
 
   return (

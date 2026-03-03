@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,13 +22,30 @@ const CreateCampaign = () => {
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
 
+  // Get brand_profile id
+  const { data: brandProfile } = useQuery({
+    queryKey: ["brand-profile-for-campaign", profile?.id],
+    queryFn: async () => {
+      if (!profile?.id) return null;
+      const { data } = await supabase
+        .from("brand_profiles")
+        .select("id")
+        .eq("user_id", profile.id)
+        .maybeSingle();
+      return data;
+    },
+    enabled: !!profile?.id,
+  });
+
   const [form, setForm] = useState({
     title: "",
     description: "",
-    budget: "",
+    brief: "",
+    campaign_type: "ugc" as const,
+    budget_total: "",
+    budget_per_creator: "",
     currency: "IDR",
     deadline: "",
-    requirements: "",
     is_public: true,
   });
 
@@ -36,21 +54,25 @@ const CreateCampaign = () => {
 
   const canProceed = () => {
     if (step === 0) return form.title.trim().length >= 3;
-    if (step === 1) return true;
     return true;
   };
 
   const handleSubmit = async () => {
-    if (!profile?.id) return;
+    if (!brandProfile?.id) {
+      toast({ title: "Error", description: "Brand profile not found.", variant: "destructive" });
+      return;
+    }
     setSubmitting(true);
     const { error } = await supabase.from("campaigns").insert({
-      brand_id: profile.id,
+      brand_id: brandProfile.id,
       title: form.title,
       description: form.description || null,
-      budget: form.budget ? Number(form.budget) : null,
+      brief: form.brief || null,
+      campaign_type: form.campaign_type,
+      budget_total: form.budget_total ? Number(form.budget_total) : 0,
+      budget_per_creator: form.budget_per_creator ? Number(form.budget_per_creator) : 0,
       currency: form.currency,
       deadline: form.deadline || null,
-      requirements: form.requirements || null,
       is_public: form.is_public,
       status: "draft" as const,
     });
@@ -101,8 +123,25 @@ const CreateCampaign = () => {
                   <Input id="title" placeholder="e.g. Summer Product Launch" value={form.title} onChange={(e) => update("title", e.target.value)} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="description">Brief / Description</Label>
-                  <Textarea id="description" placeholder="Describe what you're looking for..." rows={5} value={form.description} onChange={(e) => update("description", e.target.value)} />
+                  <Label htmlFor="description">Description</Label>
+                  <Textarea id="description" placeholder="Short public description..." rows={3} value={form.description} onChange={(e) => update("description", e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="brief">Campaign Brief</Label>
+                  <Textarea id="brief" placeholder="Detailed brief for creators..." rows={5} value={form.brief} onChange={(e) => update("brief", e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Campaign Type</Label>
+                  <Select value={form.campaign_type} onValueChange={(v) => update("campaign_type", v)}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="ugc">UGC</SelectItem>
+                      <SelectItem value="review">Review</SelectItem>
+                      <SelectItem value="unboxing">Unboxing</SelectItem>
+                      <SelectItem value="tutorial">Tutorial</SelectItem>
+                      <SelectItem value="awareness">Awareness</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
               </>
             )}
@@ -111,9 +150,15 @@ const CreateCampaign = () => {
               <>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="budget">Budget</Label>
-                    <Input id="budget" type="number" placeholder="5000000" value={form.budget} onChange={(e) => update("budget", e.target.value)} />
+                    <Label htmlFor="budget_total">Total Budget</Label>
+                    <Input id="budget_total" type="number" placeholder="5000000" value={form.budget_total} onChange={(e) => update("budget_total", e.target.value)} />
                   </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="budget_per_creator">Budget per Creator</Label>
+                    <Input id="budget_per_creator" type="number" placeholder="500000" value={form.budget_per_creator} onChange={(e) => update("budget_per_creator", e.target.value)} />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label>Currency</Label>
                     <Select value={form.currency} onValueChange={(v) => update("currency", v)}>
@@ -124,19 +169,17 @@ const CreateCampaign = () => {
                       </SelectContent>
                     </Select>
                   </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="deadline">Deadline</Label>
-                  <Input id="deadline" type="date" value={form.deadline} onChange={(e) => update("deadline", e.target.value)} />
+                  <div className="space-y-2">
+                    <Label htmlFor="deadline">Deadline</Label>
+                    <Input id="deadline" type="date" value={form.deadline} onChange={(e) => update("deadline", e.target.value)} />
+                  </div>
                 </div>
               </>
             )}
 
             {step === 2 && (
-              <div className="space-y-2">
-                <Label htmlFor="requirements">Creator Requirements</Label>
-                <Textarea id="requirements" placeholder="Minimum follower count, niche, content style..." rows={5} value={form.requirements} onChange={(e) => update("requirements", e.target.value)} />
-                <div className="flex items-center gap-2 mt-4">
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
                   <input type="checkbox" id="public" checked={form.is_public} onChange={(e) => update("is_public", e.target.checked)} className="rounded border-border" />
                   <Label htmlFor="public" className="text-sm text-muted-foreground">Make this campaign public (visible to all creators)</Label>
                 </div>
@@ -151,15 +194,19 @@ const CreateCampaign = () => {
                 </div>
                 {form.description && (
                   <div className="rounded-xl bg-accent/50 p-4 space-y-2">
-                    <p className="text-sm text-muted-foreground">Brief</p>
+                    <p className="text-sm text-muted-foreground">Description</p>
                     <p className="text-foreground">{form.description}</p>
                   </div>
                 )}
                 <div className="grid grid-cols-2 gap-4">
-                  {form.budget && (
+                  <div className="rounded-xl bg-accent/50 p-4 space-y-1">
+                    <p className="text-sm text-muted-foreground">Type</p>
+                    <p className="font-semibold text-foreground capitalize">{form.campaign_type}</p>
+                  </div>
+                  {form.budget_total && (
                     <div className="rounded-xl bg-accent/50 p-4 space-y-1">
-                      <p className="text-sm text-muted-foreground">Budget</p>
-                      <p className="font-semibold text-foreground">{form.currency} {Number(form.budget).toLocaleString("id-ID")}</p>
+                      <p className="text-sm text-muted-foreground">Total Budget</p>
+                      <p className="font-semibold text-foreground">{form.currency} {Number(form.budget_total).toLocaleString("id-ID")}</p>
                     </div>
                   )}
                   {form.deadline && (
@@ -169,12 +216,6 @@ const CreateCampaign = () => {
                     </div>
                   )}
                 </div>
-                {form.requirements && (
-                  <div className="rounded-xl bg-accent/50 p-4 space-y-2">
-                    <p className="text-sm text-muted-foreground">Requirements</p>
-                    <p className="text-foreground">{form.requirements}</p>
-                  </div>
-                )}
               </div>
             )}
 

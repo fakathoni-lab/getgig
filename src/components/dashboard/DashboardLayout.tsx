@@ -57,7 +57,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
               <User className="h-4 w-4 text-primary" />
             </div>
             <div className="truncate">
-              <p className="text-sm font-medium text-foreground truncate">{profile?.display_name || user?.email}</p>
+              <p className="text-sm font-medium text-foreground truncate">{profile?.full_name || user?.email}</p>
               <p className="text-xs text-muted-foreground">{user?.email}</p>
             </div>
           </div>
