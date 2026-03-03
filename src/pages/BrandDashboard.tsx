@@ -21,6 +21,10 @@ const statusColors: Record<string, string> = {
 const BrandDashboard = () => {
   const { profile } = useAuth();
 
+  if (profile && !profile.onboarding_completed) {
+    return <Navigate to="/onboarding/brand" replace />;
+  }
+
   // First fetch brand_profile to get brand_id
   const { data: brandProfile } = useQuery({
     queryKey: ["brand-profile", profile?.id],
