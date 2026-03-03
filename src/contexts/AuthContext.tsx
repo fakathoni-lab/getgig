@@ -12,6 +12,7 @@ interface AuthContextType {
   loading: boolean;
   signUp: (email: string, password: string, displayName?: string) => Promise<{ error: any }>;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
+  signInWithGoogle: () => Promise<{ error: any }>;
   signOut: () => Promise<void>;
   setRole: (role: AppRole) => Promise<{ error: any }>;
   refreshProfile: () => Promise<void>;
@@ -111,6 +112,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return { error };
   };
 
+  const signInWithGoogle = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+    return { error };
+  };
+
   const signOut = async () => {
     await supabase.auth.signOut();
     setSession(null);
@@ -122,17 +133,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const setRole = async (newRole: AppRole) => {
     if (!user) return { error: new Error("Not authenticated") };
     
-    // Insert into user_roles table
     const { error } = await supabase.from("user_roles").insert({
       user_id: user.id,
       role: newRole,
     });
     if (error) return { error };
 
-    // Also update profiles.user_role
     await supabase.from("profiles").update({ user_role: newRole }).eq("user_id", user.id);
 
-    // Create the corresponding sub-profile
     const profileData = await fetchProfile(user.id);
     if (profileData) {
       if (newRole === "brand") {
@@ -149,7 +157,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <AuthContext.Provider
-      value={{ session, user, role, profile, loading, signUp, signIn, signOut, setRole, refreshProfile }}
+      value={{ session, user, role, profile, loading, signUp, signIn, signInWithGoogle, signOut, setRole, refreshProfile }}
     >
       {children}
     </AuthContext.Provider>
