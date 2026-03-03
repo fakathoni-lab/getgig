@@ -54,17 +54,18 @@
     ]
   },
   "features": {
-    "label": "SOLUSI GIGGO",
-    "title_1": "Satu Platform.",
-    "title_2": "Seluruh Kampanye.",
-    "subtitle": "Giggo bukan marketplace biasa. Ini adalah Creator Commerce OS — infrastruktur end-to-end yang mengelola seluruh siklus kampanye influencer dari satu tempat.",
-    "cta": "Coba Gratis Sekarang",
+    "label": "KAPABILITAS PLATFORM",
+    "title_1": "Semua yang Kamu Butuhkan untuk",
+    "title_2": "Scale Operasi UGC",
+    "subtitle": "Giggo menggantikan agensi, spreadsheet, dan workflow manual dengan satu platform yang dibangun untuk UGC berbasis performa dalam skala besar.",
+    "cta": "Mulai Buat Kampanye",
     "items": [
-      { "num": "01", "icon": "🤖", "title": "AI Smart Matchmaking", "desc": "Temukan kreator yang benar-benar cocok berdasarkan konten, brand affinity, dan data performa — bukan sekadar follower count." },
-      { "num": "02", "icon": "📜", "title": "Digital Contract Otomatis", "desc": "Kontrak kampanye terbuat otomatis, terdokumentasi, dan legally enforceable. Tidak ada lagi 'kesepakatan WhatsApp'." },
-      { "num": "03", "icon": "💳", "title": "Escrow & Bayar Instan", "desc": "Dana aman di escrow. Kreator dibayar 24–48 jam setelah deliverable disetujui. Terintegrasi QRIS, BCA, Mandiri, BNI, BRI." },
-      { "num": "04", "icon": "📈", "title": "Dashboard Real-Time", "desc": "Pantau views, engagement, dan completion rate lintas kreator. Laporan siap kirim ke C-suite dalam hitungan menit." },
-      { "num": "05", "icon": "🏆", "title": "Trust Score 8 Dimensi", "desc": "Setiap kreator dinilai dari 8 dimensi nyata — bukan rating bintang. Ini credit score-nya creator economy Indonesia." }
+      { "icon": "search", "title": "Penemuan & Matching Kreator", "desc": "Temukan kreator terverifikasi berdasarkan niche, riwayat performa, dan kecocokan brand. AI matching kirim kandidat terbaik dalam hitungan menit — bukan minggu." },
+      { "icon": "dashboard", "title": "Hub Manajemen Kampanye", "desc": "Jalankan banyak kampanye dari satu dashboard. Pantau timeline, deliverable, dan status kreator di setiap proyek aktif secara real-time." },
+      { "icon": "fileText", "title": "Otomasi Brief & Workflow", "desc": "Standarisasi brief, auto-generate kontrak, dan enforce deadline. Setiap kampanye ikuti proses yang repeatable dan quality-controlled." },
+      { "icon": "barChart", "title": "Analitik Performa", "desc": "Ukur ROAS, engagement rate, dan performa konten per kreator. Export laporan siap presentasi C-suite dalam satu klik." },
+      { "icon": "shield", "title": "Lisensi Aman & Escrow", "desc": "Hak konten terdokumentasi dari hari pertama. Escrow melindungi kedua pihak — kreator dibayar saat approve, brand dapat jaminan delivery." },
+      { "icon": "zap", "title": "Konten Siap dalam 48 Jam", "desc": "Workflow terstruktur dan enforcement deadline berarti kamu dapat UGC production-ready dalam 48 jam — bukan 2–3 minggu." }
     ]
   },
   "how_it_works": {

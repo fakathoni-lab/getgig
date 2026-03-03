@@ -54,17 +54,18 @@
     ]
   },
   "features": {
-    "label": "GIGGO SOLUTION",
-    "title_1": "One Platform.",
-    "title_2": "Every Campaign.",
-    "subtitle": "Giggo isn't just a marketplace. It's a Creator Commerce OS — end-to-end infrastructure managing the entire influencer campaign lifecycle from one place.",
-    "cta": "Try Free Now",
+    "label": "PLATFORM CAPABILITIES",
+    "title_1": "Everything You Need to",
+    "title_2": "Scale UGC Operations",
+    "subtitle": "Giggo replaces your agency, spreadsheets, and manual workflows with a single platform built for performance-driven UGC at scale.",
+    "cta": "Start Building Campaigns",
     "items": [
-      { "num": "01", "icon": "🤖", "title": "AI Smart Matchmaking", "desc": "Find creators who truly fit based on content, brand affinity, and performance data — not just follower count." },
-      { "num": "02", "icon": "📜", "title": "Automatic Digital Contracts", "desc": "Campaign contracts are auto-generated, documented, and legally enforceable. No more 'WhatsApp agreements'." },
-      { "num": "03", "icon": "💳", "title": "Escrow & Instant Payment", "desc": "Funds secured in escrow. Creators paid within 24–48 hours after deliverables are approved. QRIS, BCA, Mandiri, BNI, BRI integrated." },
-      { "num": "04", "icon": "📈", "title": "Real-Time Dashboard", "desc": "Monitor views, engagement, and completion rates across creators. Reports ready for C-suite in minutes." },
-      { "num": "05", "icon": "🏆", "title": "8-Dimension Trust Score", "desc": "Every creator rated on 8 real dimensions — not star ratings. This is Indonesia's creator economy credit score." }
+      { "icon": "search", "title": "Creator Discovery & Matching", "desc": "Source vetted creators by niche, performance history, and brand fit. AI-powered matching delivers top candidates in minutes — not weeks of outreach." },
+      { "icon": "dashboard", "title": "Campaign Management Hub", "desc": "Run multiple campaigns from one dashboard. Track timelines, deliverables, and creator status across every active project in real time." },
+      { "icon": "fileText", "title": "Brief & Workflow Automation", "desc": "Standardize briefs, auto-generate contracts, and enforce deadlines. Every campaign follows a repeatable, quality-controlled process." },
+      { "icon": "barChart", "title": "Performance Analytics", "desc": "Measure ROAS, engagement rates, and content performance per creator. Export C-suite-ready reports in one click." },
+      { "icon": "shield", "title": "Secure Licensing & Escrow", "desc": "Content rights are documented from day one. Escrow protects both sides — creators get paid on approval, brands get guaranteed delivery." },
+      { "icon": "zap", "title": "48-Hour Content Delivery", "desc": "Structured workflows and deadline enforcement mean you get production-ready UGC in 48 hours — not 2–3 weeks." }
     ]
   },
   "how_it_works": {
