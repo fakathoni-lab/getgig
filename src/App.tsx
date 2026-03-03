@@ -39,6 +39,7 @@ const AppContent = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/select-role" element={<SelectRole />} />
+        <Route path="/onboarding/creator" element={<CreatorOnboarding />} />
         <Route
           path="/dashboard"
           element={

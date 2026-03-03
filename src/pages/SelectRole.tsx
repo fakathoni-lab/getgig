@@ -24,7 +24,7 @@ const SelectRole = () => {
     if (error) {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } else {
-      navigate("/dashboard");
+      navigate(selected === "creator" ? "/onboarding/creator" : "/dashboard");
     }
     setSubmitting(false);
   };
