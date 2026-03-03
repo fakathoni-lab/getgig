@@ -14,10 +14,55 @@ export type Database = {
   }
   public: {
     Tables: {
+      brand_profiles: {
+        Row: {
+          company_name: string | null
+          created_at: string
+          id: string
+          industry: string | null
+          logo_url: string | null
+          monthly_budget_range: string | null
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          company_name?: string | null
+          created_at?: string
+          id?: string
+          industry?: string | null
+          logo_url?: string | null
+          monthly_budget_range?: string | null
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          company_name?: string | null
+          created_at?: string
+          id?: string
+          industry?: string | null
+          logo_url?: string | null
+          monthly_budget_range?: string | null
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "brand_profiles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       campaign_applications: {
         Row: {
+          brand_notes: string | null
           campaign_id: string
-          cover_letter: string | null
+          cover_note: string | null
           created_at: string
           creator_id: string
           id: string
@@ -26,8 +71,9 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          brand_notes?: string | null
           campaign_id: string
-          cover_letter?: string | null
+          cover_note?: string | null
           created_at?: string
           creator_id: string
           id?: string
@@ -36,8 +82,9 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          brand_notes?: string | null
           campaign_id?: string
-          cover_letter?: string | null
+          cover_note?: string | null
           created_at?: string
           creator_id?: string
           id?: string
@@ -57,7 +104,7 @@ export type Database = {
             foreignKeyName: "campaign_applications_creator_id_fkey"
             columns: ["creator_id"]
             isOneToOne: false
-            referencedRelation: "profiles"
+            referencedRelation: "creator_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -65,42 +112,69 @@ export type Database = {
       campaigns: {
         Row: {
           brand_id: string
-          budget: number | null
+          brief: string | null
+          budget_per_creator: number | null
+          budget_total: number | null
+          campaign_type:
+            | Database["public"]["Enums"]["campaign_type_enum"]
+            | null
           created_at: string
-          currency: string | null
+          currency: string
           deadline: string | null
           description: string | null
           id: string
-          is_public: boolean | null
-          requirements: string | null
+          is_public: boolean
+          max_creators: number | null
+          min_followers: number | null
+          min_trust_tier: Database["public"]["Enums"]["trust_tier"] | null
+          required_deliverables: Json | null
+          required_niche: string[] | null
           status: Database["public"]["Enums"]["campaign_status"]
           title: string
           updated_at: string
         }
         Insert: {
           brand_id: string
-          budget?: number | null
+          brief?: string | null
+          budget_per_creator?: number | null
+          budget_total?: number | null
+          campaign_type?:
+            | Database["public"]["Enums"]["campaign_type_enum"]
+            | null
           created_at?: string
-          currency?: string | null
+          currency?: string
           deadline?: string | null
           description?: string | null
           id?: string
-          is_public?: boolean | null
-          requirements?: string | null
+          is_public?: boolean
+          max_creators?: number | null
+          min_followers?: number | null
+          min_trust_tier?: Database["public"]["Enums"]["trust_tier"] | null
+          required_deliverables?: Json | null
+          required_niche?: string[] | null
           status?: Database["public"]["Enums"]["campaign_status"]
           title: string
           updated_at?: string
         }
         Update: {
           brand_id?: string
-          budget?: number | null
+          brief?: string | null
+          budget_per_creator?: number | null
+          budget_total?: number | null
+          campaign_type?:
+            | Database["public"]["Enums"]["campaign_type_enum"]
+            | null
           created_at?: string
-          currency?: string | null
+          currency?: string
           deadline?: string | null
           description?: string | null
           id?: string
-          is_public?: boolean | null
-          requirements?: string | null
+          is_public?: boolean
+          max_creators?: number | null
+          min_followers?: number | null
+          min_trust_tier?: Database["public"]["Enums"]["trust_tier"] | null
+          required_deliverables?: Json | null
+          required_niche?: string[] | null
           status?: Database["public"]["Enums"]["campaign_status"]
           title?: string
           updated_at?: string
@@ -110,57 +184,113 @@ export type Database = {
             foreignKeyName: "campaigns_brand_id_fkey"
             columns: ["brand_id"]
             isOneToOne: false
+            referencedRelation: "brand_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      creator_profiles: {
+        Row: {
+          base_rate_per_post: number
+          created_at: string
+          engagement_rate: number
+          follower_count_ig: number
+          follower_count_tiktok: number
+          id: string
+          is_available: boolean
+          niche: string[] | null
+          portfolio_urls: Json
+          trust_score: number
+          trust_tier: Database["public"]["Enums"]["trust_tier"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          base_rate_per_post?: number
+          created_at?: string
+          engagement_rate?: number
+          follower_count_ig?: number
+          follower_count_tiktok?: number
+          id?: string
+          is_available?: boolean
+          niche?: string[] | null
+          portfolio_urls?: Json
+          trust_score?: number
+          trust_tier?: Database["public"]["Enums"]["trust_tier"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          base_rate_per_post?: number
+          created_at?: string
+          engagement_rate?: number
+          follower_count_ig?: number
+          follower_count_tiktok?: number
+          id?: string
+          is_available?: boolean
+          niche?: string[] | null
+          portfolio_urls?: Json
+          trust_score?: number
+          trust_tier?: Database["public"]["Enums"]["trust_tier"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "creator_profiles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
       }
-      creators: {
+      deliverables: {
         Row: {
-          completed_gigs: number | null
+          application_id: string
+          approved_at: string | null
+          brand_feedback: string | null
           created_at: string
-          follower_count: number | null
-          hourly_rate: number | null
+          file_url: string | null
           id: string
-          niche: string | null
-          platform: string | null
-          profile_id: string
-          tier: string | null
-          trust_score: number | null
+          status: Database["public"]["Enums"]["deliverable_status"]
+          submission_notes: string | null
+          submitted_at: string | null
+          title: string | null
           updated_at: string
         }
         Insert: {
-          completed_gigs?: number | null
+          application_id: string
+          approved_at?: string | null
+          brand_feedback?: string | null
           created_at?: string
-          follower_count?: number | null
-          hourly_rate?: number | null
+          file_url?: string | null
           id?: string
-          niche?: string | null
-          platform?: string | null
-          profile_id: string
-          tier?: string | null
-          trust_score?: number | null
+          status?: Database["public"]["Enums"]["deliverable_status"]
+          submission_notes?: string | null
+          submitted_at?: string | null
+          title?: string | null
           updated_at?: string
         }
         Update: {
-          completed_gigs?: number | null
+          application_id?: string
+          approved_at?: string | null
+          brand_feedback?: string | null
           created_at?: string
-          follower_count?: number | null
-          hourly_rate?: number | null
+          file_url?: string | null
           id?: string
-          niche?: string | null
-          platform?: string | null
-          profile_id?: string
-          tier?: string | null
-          trust_score?: number | null
+          status?: Database["public"]["Enums"]["deliverable_status"]
+          submission_notes?: string | null
+          submitted_at?: string | null
+          title?: string | null
           updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "creators_profile_id_fkey"
-            columns: ["profile_id"]
-            isOneToOne: true
-            referencedRelation: "profiles"
+            foreignKeyName: "deliverables_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_applications"
             referencedColumns: ["id"]
           },
         ]
@@ -168,46 +298,61 @@ export type Database = {
       payments: {
         Row: {
           amount: number
-          application_id: string
+          brand_id: string
           campaign_id: string
           created_at: string
-          currency: string | null
-          escrow_status: string
+          creator_id: string
+          creator_payout: number
+          currency: string
+          escrow_status: Database["public"]["Enums"]["escrow_status_enum"]
           funded_at: string | null
           id: string
+          payment_method: string | null
+          platform_fee: number
           released_at: string | null
           updated_at: string
+          xendit_invoice_id: string | null
         }
         Insert: {
           amount?: number
-          application_id: string
+          brand_id: string
           campaign_id: string
           created_at?: string
-          currency?: string | null
-          escrow_status?: string
+          creator_id: string
+          creator_payout?: number
+          currency?: string
+          escrow_status?: Database["public"]["Enums"]["escrow_status_enum"]
           funded_at?: string | null
           id?: string
+          payment_method?: string | null
+          platform_fee?: number
           released_at?: string | null
           updated_at?: string
+          xendit_invoice_id?: string | null
         }
         Update: {
           amount?: number
-          application_id?: string
+          brand_id?: string
           campaign_id?: string
           created_at?: string
-          currency?: string | null
-          escrow_status?: string
+          creator_id?: string
+          creator_payout?: number
+          currency?: string
+          escrow_status?: Database["public"]["Enums"]["escrow_status_enum"]
           funded_at?: string | null
           id?: string
+          payment_method?: string | null
+          platform_fee?: number
           released_at?: string | null
           updated_at?: string
+          xendit_invoice_id?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "payments_application_id_fkey"
-            columns: ["application_id"]
+            foreignKeyName: "payments_brand_id_fkey"
+            columns: ["brand_id"]
             isOneToOne: false
-            referencedRelation: "campaign_applications"
+            referencedRelation: "brand_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -217,65 +362,54 @@ export type Database = {
             referencedRelation: "campaigns"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "payments_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "creator_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       profiles: {
         Row: {
           avatar_url: string | null
           bio: string | null
-          company_name: string | null
           created_at: string
-          display_name: string | null
-          follower_count: number | null
+          full_name: string | null
           id: string
-          industry: string | null
-          instagram_url: string | null
-          location: string | null
-          niche: string | null
+          is_verified: boolean
+          onboarding_completed: boolean
           phone: string | null
-          tiktok_url: string | null
           updated_at: string
           user_id: string
-          website: string | null
-          youtube_url: string | null
+          user_role: Database["public"]["Enums"]["app_role"] | null
         }
         Insert: {
           avatar_url?: string | null
           bio?: string | null
-          company_name?: string | null
           created_at?: string
-          display_name?: string | null
-          follower_count?: number | null
+          full_name?: string | null
           id?: string
-          industry?: string | null
-          instagram_url?: string | null
-          location?: string | null
-          niche?: string | null
+          is_verified?: boolean
+          onboarding_completed?: boolean
           phone?: string | null
-          tiktok_url?: string | null
           updated_at?: string
           user_id: string
-          website?: string | null
-          youtube_url?: string | null
+          user_role?: Database["public"]["Enums"]["app_role"] | null
         }
         Update: {
           avatar_url?: string | null
           bio?: string | null
-          company_name?: string | null
           created_at?: string
-          display_name?: string | null
-          follower_count?: number | null
+          full_name?: string | null
           id?: string
-          industry?: string | null
-          instagram_url?: string | null
-          location?: string | null
-          niche?: string | null
+          is_verified?: boolean
+          onboarding_completed?: boolean
           phone?: string | null
-          tiktok_url?: string | null
           updated_at?: string
           user_id?: string
-          website?: string | null
-          youtube_url?: string | null
+          user_role?: Database["public"]["Enums"]["app_role"] | null
         }
         Relationships: []
       }
@@ -306,6 +440,7 @@ export type Database = {
     }
     Functions: {
       get_profile_id: { Args: { _user_id: string }; Returns: string }
+      get_profile_id_for_auth: { Args: never; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -317,7 +452,34 @@ export type Database = {
     Enums: {
       app_role: "brand" | "creator"
       application_status: "pending" | "accepted" | "rejected" | "withdrawn"
-      campaign_status: "draft" | "active" | "paused" | "completed" | "cancelled"
+      campaign_status:
+        | "draft"
+        | "active"
+        | "paused"
+        | "completed"
+        | "cancelled"
+        | "open"
+        | "in_progress"
+      campaign_type_enum:
+        | "ugc"
+        | "review"
+        | "unboxing"
+        | "tutorial"
+        | "awareness"
+      deliverable_status:
+        | "pending"
+        | "submitted"
+        | "approved"
+        | "revision_requested"
+        | "rejected"
+      escrow_status_enum:
+        | "pending"
+        | "funded"
+        | "held"
+        | "released"
+        | "refunded"
+        | "disputed"
+      trust_tier: "bronze" | "silver" | "gold" | "diamond"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -447,7 +609,38 @@ export const Constants = {
     Enums: {
       app_role: ["brand", "creator"],
       application_status: ["pending", "accepted", "rejected", "withdrawn"],
-      campaign_status: ["draft", "active", "paused", "completed", "cancelled"],
+      campaign_status: [
+        "draft",
+        "active",
+        "paused",
+        "completed",
+        "cancelled",
+        "open",
+        "in_progress",
+      ],
+      campaign_type_enum: [
+        "ugc",
+        "review",
+        "unboxing",
+        "tutorial",
+        "awareness",
+      ],
+      deliverable_status: [
+        "pending",
+        "submitted",
+        "approved",
+        "revision_requested",
+        "rejected",
+      ],
+      escrow_status_enum: [
+        "pending",
+        "funded",
+        "held",
+        "released",
+        "refunded",
+        "disputed",
+      ],
+      trust_tier: ["bronze", "silver", "gold", "diamond"],
     },
   },
 } as const
