@@ -165,6 +165,76 @@
       }
     ]
   },
+  "pricing": {
+    "label": "PRICING",
+    "title": "Pricing Built for Growing Brands",
+    "subtitle": "Every plan includes core platform capabilities. Choose the scale that fits your team — upgrade anytime as you grow.",
+    "monthly": "Monthly",
+    "annually": "Annually",
+    "save": "-20%",
+    "per_month": "mo",
+    "recommended": "Most Popular",
+    "trust_note": "No credit card required · 14-day free trial on all plans · Cancel anytime",
+    "faq_title": "Common Pricing Questions",
+    "plans": [
+      {
+        "name": "Starter",
+        "tagline": "For brands validating UGC before they scale. Everything you need to run your first campaigns.",
+        "monthly": "$49",
+        "annual": "$39",
+        "annual_note": "Billed $468/year",
+        "cta": "Start Free Trial",
+        "features": [
+          "Up to 25 creators",
+          "3 active campaigns",
+          "10 content requests/month",
+          "Basic performance tracking",
+          "Standard content licensing",
+          "Email support"
+        ]
+      },
+      {
+        "name": "Growth",
+        "tagline": "For teams scaling UGC as a core acquisition channel. Full operational control.",
+        "monthly": "$199",
+        "annual": "$159",
+        "annual_note": "Billed $1,908/year",
+        "cta": "Start Free Trial",
+        "recommended": true,
+        "features": [
+          "Up to 100 creators",
+          "Unlimited campaigns",
+          "50 content requests/month",
+          "Advanced analytics & ROAS tracking",
+          "Full content licensing & escrow",
+          "Brief & workflow automation",
+          "Priority support"
+        ]
+      },
+      {
+        "name": "Scale",
+        "tagline": "For enterprises running UGC as a global growth engine. Dedicated infrastructure.",
+        "monthly": "$499",
+        "annual": "$399",
+        "annual_note": "Billed $4,788/year",
+        "cta": "Talk to Sales",
+        "features": [
+          "Unlimited creators",
+          "Unlimited campaigns",
+          "Unlimited content requests",
+          "Custom analytics & reporting",
+          "Enterprise content licensing",
+          "Dedicated account manager",
+          "API access & integrations"
+        ]
+      }
+    ],
+    "faqs": [
+      { "q": "Can I switch plans later?", "a": "Yes. You can upgrade or downgrade at any time. Changes take effect on your next billing cycle with prorated adjustments." },
+      { "q": "What happens after the free trial?", "a": "Your account continues on your selected plan. No surprise charges — we'll notify you 3 days before the trial ends." },
+      { "q": "Do you offer custom enterprise pricing?", "a": "Absolutely. For teams with 250+ creators or custom integration needs, contact our sales team for a tailored plan." }
+    ]
+  },
   "faq": {
     "label": "FAQ",
     "title": "Frequently Asked Questions",

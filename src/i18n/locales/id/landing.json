@@ -165,6 +165,76 @@
       }
     ]
   },
+  "pricing": {
+    "label": "HARGA",
+    "title": "Harga untuk Brand yang Berkembang",
+    "subtitle": "Semua paket mencakup kapabilitas inti platform. Pilih skala yang sesuai — upgrade kapan saja seiring pertumbuhan.",
+    "monthly": "Bulanan",
+    "annually": "Tahunan",
+    "save": "-20%",
+    "per_month": "bln",
+    "recommended": "Paling Populer",
+    "trust_note": "Tanpa kartu kredit · Uji coba gratis 14 hari · Batalkan kapan saja",
+    "faq_title": "Pertanyaan Umum Harga",
+    "plans": [
+      {
+        "name": "Starter",
+        "tagline": "Untuk brand yang validasi UGC sebelum scaling. Semua yang kamu butuhkan untuk kampanye pertama.",
+        "monthly": "$49",
+        "annual": "$39",
+        "annual_note": "Ditagih $468/tahun",
+        "cta": "Mulai Uji Coba",
+        "features": [
+          "Hingga 25 kreator",
+          "3 kampanye aktif",
+          "10 permintaan konten/bulan",
+          "Tracking performa dasar",
+          "Lisensi konten standar",
+          "Dukungan email"
+        ]
+      },
+      {
+        "name": "Growth",
+        "tagline": "Untuk tim yang scale UGC sebagai channel akuisisi utama. Kontrol operasional penuh.",
+        "monthly": "$199",
+        "annual": "$159",
+        "annual_note": "Ditagih $1.908/tahun",
+        "cta": "Mulai Uji Coba",
+        "recommended": true,
+        "features": [
+          "Hingga 100 kreator",
+          "Kampanye tanpa batas",
+          "50 permintaan konten/bulan",
+          "Analitik lanjutan & tracking ROAS",
+          "Lisensi konten penuh & escrow",
+          "Otomasi brief & workflow",
+          "Dukungan prioritas"
+        ]
+      },
+      {
+        "name": "Scale",
+        "tagline": "Untuk enterprise yang jalankan UGC sebagai mesin pertumbuhan global. Infrastruktur dedicated.",
+        "monthly": "$499",
+        "annual": "$399",
+        "annual_note": "Ditagih $4.788/tahun",
+        "cta": "Hubungi Sales",
+        "features": [
+          "Kreator tanpa batas",
+          "Kampanye tanpa batas",
+          "Permintaan konten tanpa batas",
+          "Analitik & pelaporan kustom",
+          "Lisensi konten enterprise",
+          "Account manager dedicated",
+          "Akses API & integrasi"
+        ]
+      }
+    ],
+    "faqs": [
+      { "q": "Bisa ganti paket nanti?", "a": "Ya. Kamu bisa upgrade atau downgrade kapan saja. Perubahan berlaku di siklus billing berikutnya dengan penyesuaian prorata." },
+      { "q": "Apa yang terjadi setelah uji coba?", "a": "Akun kamu lanjut di paket yang dipilih. Tidak ada biaya tersembunyi — kami akan beritahu 3 hari sebelum trial berakhir." },
+      { "q": "Apakah ada harga kustom enterprise?", "a": "Tentu. Untuk tim dengan 250+ kreator atau kebutuhan integrasi kustom, hubungi tim sales untuk paket yang disesuaikan." }
+    ]
+  },
   "faq": {
     "label": "FAQ",
     "title": "Pertanyaan yang Sering Ditanyakan",
