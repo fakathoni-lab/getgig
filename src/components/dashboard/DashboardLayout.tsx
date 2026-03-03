@@ -75,8 +75,10 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
       <div className="flex-1 flex flex-col">
         <header className="md:hidden border-b border-border px-4 py-3 flex items-center justify-between bg-card">
           <Link to="/" className="text-lg font-extrabold text-primary">Giggo</Link>
-          <Button variant="ghost" size="sm" onClick={handleSignOut}>
-            <LogOut className="h-4 w-4" />
+          <div className="flex items-center gap-1">
+            <NotificationBell />
+            <Button variant="ghost" size="sm" onClick={handleSignOut}>
+              <LogOut className="h-4 w-4" />
           </Button>
         </header>
         {/* Mobile nav */}
