@@ -1,4 +1,4 @@
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Play, TrendingUp, Zap, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -20,21 +20,22 @@ const GiggoHero = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left — Copy */}
           <div className="max-w-xl">
-            {/* Trust badges */}
+            {/* Performance badges */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
               className="flex flex-wrap items-center gap-2 mb-8"
             >
-              {["🎬 TikTok", "📸 Instagram", "▶️ YouTube"].map((badge) => (
-                <span
-                  key={badge}
-                  className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-sm"
-                >
-                  {badge}
-                </span>
-              ))}
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-bold text-accent-foreground">
+                <TrendingUp size={13} /> Performance UGC
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-sm">
+                <Zap size={13} className="text-primary" /> 48h Turnaround
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-sm">
+                <ShieldCheck size={13} className="text-primary" /> Escrow Protected
+              </span>
             </motion.div>
 
             {/* Headline */}
@@ -117,20 +118,18 @@ const GiggoHero = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="relative hidden lg:block"
           >
-            {/* Glow behind the card */}
             <div className="absolute inset-0 bg-primary/10 rounded-3xl blur-3xl scale-90 pointer-events-none" />
 
-            {/* Main dashboard card */}
             <div className="relative glass-card-strong p-2 rounded-2xl shadow-2xl">
               <img
                 src={dashboardHero}
-                alt="Giggo Dashboard Preview"
+                alt="Giggo Campaign Dashboard — real-time creator performance tracking"
                 className="w-full rounded-xl"
                 loading="eager"
               />
             </div>
 
-            {/* Floating stat cards */}
+            {/* Floating: ROAS card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -138,16 +137,17 @@ const GiggoHero = () => {
               className="absolute -bottom-6 -left-8 glass-card p-4 rounded-xl shadow-lg"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center text-lg">
-                  ⚡
+                <div className="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center">
+                  <TrendingUp size={20} className="text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-medium">Avg. Turnaround</p>
-                  <p className="text-sm font-bold text-foreground">24 Hours</p>
+                  <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wide">Avg. ROAS</p>
+                  <p className="text-lg font-extrabold text-foreground">3.2x</p>
                 </div>
               </div>
             </motion.div>
 
+            {/* Floating: Delivery speed */}
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -155,12 +155,12 @@ const GiggoHero = () => {
               className="absolute -top-4 -right-6 glass-card p-4 rounded-xl shadow-lg"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center text-lg">
-                  🏆
+                <div className="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center">
+                  <Zap size={20} className="text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-medium">Verified Creators</p>
-                  <p className="text-sm font-bold text-foreground">500K+</p>
+                  <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wide">Delivery</p>
+                  <p className="text-lg font-extrabold text-foreground">48h</p>
                 </div>
               </div>
             </motion.div>
@@ -180,7 +180,7 @@ const GiggoHero = () => {
               className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-card border border-border shadow-sm"
             >
               <span className="text-lg">{s.icon}</span>
-              <span className="text-sm font-semibold text-foreground">{s.label}</span>
+              <span className="text-sm font-bold text-foreground">{s.label}</span>
             </div>
           ))}
         </motion.div>
