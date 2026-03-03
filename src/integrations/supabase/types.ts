@@ -295,6 +295,50 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          is_read: boolean
+          related_entity_id: string | null
+          related_entity_type: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          related_entity_id?: string | null
+          related_entity_type?: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          related_entity_id?: string | null
+          related_entity_type?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           amount: number
@@ -412,6 +456,105 @@ export type Database = {
           user_role?: Database["public"]["Enums"]["app_role"] | null
         }
         Relationships: []
+      }
+      reviews: {
+        Row: {
+          campaign_id: string
+          comment: string | null
+          communication_score: number | null
+          content_quality_score: number | null
+          created_at: string
+          delivery_speed_score: number | null
+          id: string
+          rating: number
+          reviewee_id: string
+          reviewer_id: string
+          updated_at: string
+        }
+        Insert: {
+          campaign_id: string
+          comment?: string | null
+          communication_score?: number | null
+          content_quality_score?: number | null
+          created_at?: string
+          delivery_speed_score?: number | null
+          id?: string
+          rating: number
+          reviewee_id: string
+          reviewer_id: string
+          updated_at?: string
+        }
+        Update: {
+          campaign_id?: string
+          comment?: string | null
+          communication_score?: number | null
+          content_quality_score?: number | null
+          created_at?: string
+          delivery_speed_score?: number | null
+          id?: string
+          rating?: number
+          reviewee_id?: string
+          reviewer_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_reviewee_id_fkey"
+            columns: ["reviewee_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_reviewer_id_fkey"
+            columns: ["reviewer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trust_score_history: {
+        Row: {
+          calculated_at: string
+          creator_id: string
+          id: string
+          reason: string | null
+          score_after: number
+          score_before: number
+        }
+        Insert: {
+          calculated_at?: string
+          creator_id: string
+          id?: string
+          reason?: string | null
+          score_after?: number
+          score_before?: number
+        }
+        Update: {
+          calculated_at?: string
+          creator_id?: string
+          id?: string
+          reason?: string | null
+          score_after?: number
+          score_before?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trust_score_history_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "creator_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
