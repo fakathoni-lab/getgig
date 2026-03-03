@@ -10,18 +10,18 @@
   "hero": {
     "app_store": "🍎 App Store",
     "google_play": "▶ Google Play",
-    "headline_1": "Kampanye Influencer-mu",
-    "headline_2": "Harusnya Berjalan Sendiri.",
-    "subtitle_1": "Bukan lewat WhatsApp, spreadsheet, dan transferan manual.",
-    "subtitle_2": "Giggo menghubungkan brand dengan kreator terverifikasi —",
-    "subtitle_3": "dari AI matchmaking hingga pembayaran instan.",
-    "cta": "Mulai Kampanye",
+    "headline_1": "UGC Ads yang Benar-Benar",
+    "headline_2": "Convert. Dalam Skala.",
+    "subtitle_1": "Berhenti bayar mahal ke agensi untuk konten yang underperform.",
+    "subtitle_2": "Giggo mencocokkan kamu dengan kreator terverifikasi yang kirim video ads high-ROAS",
+    "subtitle_3": "dalam 48 jam — dengan proteksi escrow dan tracking real-time.",
+    "cta": "Dapatkan Video Pertamamu",
     "secondary_cta": "Lihat Cara Kerja",
-    "social_proof": "500+ kreator sudah bergabung",
+    "social_proof": "2.400+ video dikirim kuartal ini",
     "stats": [
-      { "icon": "👥", "label": "500K+ Kreator Aktif" },
-      { "icon": "📈", "label": "Rp 11T Pasar RI" },
-      { "icon": "⚡", "label": "Pembayaran 24 Jam" }
+      { "icon": "🎯", "label": "3,2x Avg. ROAS Lift" },
+      { "icon": "⚡", "label": "Delivery 48 Jam" },
+      { "icon": "💰", "label": "70% Lebih Murah dari Agensi" }
     ]
   },
   "problem": {

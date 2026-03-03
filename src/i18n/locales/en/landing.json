@@ -10,18 +10,18 @@
   "hero": {
     "app_store": "🍎 App Store",
     "google_play": "▶ Google Play",
-    "headline_1": "Your Influencer Campaign",
-    "headline_2": "Should Run Itself.",
-    "subtitle_1": "Not through WhatsApp, spreadsheets, and manual transfers.",
-    "subtitle_2": "Giggo connects brands with verified creators —",
-    "subtitle_3": "from AI matchmaking to instant payments.",
-    "cta": "Launch a Campaign",
+    "headline_1": "UGC Ads That Actually",
+    "headline_2": "Convert. At Scale.",
+    "subtitle_1": "Stop overpaying agencies for underperforming content.",
+    "subtitle_2": "Giggo matches you with verified creators who ship high-ROAS video ads",
+    "subtitle_3": "in 48 hours — with escrow protection and real-time tracking.",
+    "cta": "Get Your First Video",
     "secondary_cta": "See How It Works",
-    "social_proof": "500+ creators already joined",
+    "social_proof": "2,400+ videos delivered this quarter",
     "stats": [
-      { "icon": "👥", "label": "500K+ Active Creators" },
-      { "icon": "📈", "label": "Rp 11T Indonesian Market" },
-      { "icon": "⚡", "label": "24-Hour Payments" }
+      { "icon": "🎯", "label": "3.2x Avg. ROAS Lift" },
+      { "icon": "⚡", "label": "48-Hour Delivery" },
+      { "icon": "💰", "label": "70% Lower Than Agencies" }
     ]
   },
   "problem": {
