@@ -15,6 +15,7 @@ import SelectRole from "./pages/SelectRole";
 import Dashboard from "./pages/Dashboard";
 import CreateCampaign from "./pages/CreateCampaign";
 import CreatorDiscovery from "./pages/CreatorDiscovery";
+import PublicCreators from "./pages/PublicCreators";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
