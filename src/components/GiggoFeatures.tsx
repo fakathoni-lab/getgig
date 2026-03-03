@@ -29,6 +29,7 @@ const GiggoFeatures = () => {
     icon: string;
     title: string;
     desc: string;
+    metric: string;
   }>;
 
   return (
@@ -42,13 +43,16 @@ const GiggoFeatures = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-16 lg:mb-20"
         >
-          <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase mb-4">
-            {t("features.label")}
-          </p>
+          <div className="inline-flex items-center gap-2 bg-accent rounded-full px-4 py-1.5 mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+            <span className="text-accent-foreground text-xs font-semibold tracking-wide uppercase">
+              {t("features.label")}
+            </span>
+          </div>
           <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold leading-tight tracking-tight text-foreground mb-5">
             {t("features.title_1")}
             <br className="hidden sm:block" />
-            {t("features.title_2")}
+            <span className="text-gradient">{t("features.title_2")}</span>
           </h2>
           <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             {t("features.subtitle")}
@@ -66,20 +70,42 @@ const GiggoFeatures = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="group relative bg-card border border-border rounded-2xl p-7 lg:p-8 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1 transition-all duration-300"
+                className="group relative bg-card border border-border rounded-2xl p-7 lg:p-8 hover:shadow-xl hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 cursor-default"
               >
-                {/* Icon */}
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors duration-300">
-                  <Icon size={22} className="text-primary" strokeWidth={1.8} />
+                {/* Icon container */}
+                <div className="w-11 h-11 rounded-xl bg-accent flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors duration-300">
+                  <Icon
+                    size={20}
+                    className="text-accent-foreground group-hover:text-primary transition-colors duration-300"
+                    strokeWidth={1.8}
+                  />
                 </div>
 
                 {/* Content */}
-                <h3 className="text-base lg:text-[1.05rem] font-bold text-foreground mb-2.5 leading-snug">
+                <h3 className="text-base lg:text-[1.05rem] font-bold text-foreground mb-2 leading-snug">
                   {f.title}
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   {f.desc}
                 </p>
+
+                {/* Metric badge */}
+                {f.metric && (
+                  <div className="inline-flex items-center gap-1.5 bg-accent/80 rounded-full px-3 py-1">
+                    <span className="w-1 h-1 rounded-full bg-primary" />
+                    <span className="text-xs font-semibold text-accent-foreground">
+                      {f.metric}
+                    </span>
+                  </div>
+                )}
+
+                {/* Hover arrow indicator */}
+                <div className="absolute top-7 right-7 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <ArrowRight
+                    size={16}
+                    className="text-primary -rotate-45"
+                  />
+                </div>
               </motion.div>
             );
           })}
