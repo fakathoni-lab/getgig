@@ -2,6 +2,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { LogOut, LayoutDashboard, Search, User, CreditCard } from "lucide-react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
+import NotificationBell from "@/components/NotificationBell";
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const { user, role, profile, signOut } = useAuth();
