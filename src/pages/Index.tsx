@@ -4,6 +4,7 @@ import GiggoProblem from "@/components/GiggoProblem";
 import GiggoFeatures from "@/components/GiggoFeatures";
 import GiggoHowItWorks from "@/components/GiggoHowItWorks";
 import GiggoBenefits from "@/components/GiggoBenefits";
+import GiggoPricing from "@/components/GiggoPricing";
 import GiggoTestimonials from "@/components/GiggoTestimonials";
 import GiggoTrustTier from "@/components/GiggoTrustTier";
 import GiggoFAQ from "@/components/GiggoFAQ";
@@ -18,6 +19,7 @@ const Index = () => (
     <GiggoFeatures />
     <GiggoHowItWorks />
     <GiggoBenefits />
+    <GiggoPricing />
     <GiggoTestimonials />
     <GiggoTrustTier />
     <GiggoFAQ />
