@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Briefcase, Users, DollarSign, TrendingUp } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 
 const statusColors: Record<string, string> = {
   draft: "bg-muted text-muted-foreground",
@@ -20,6 +20,10 @@ const statusColors: Record<string, string> = {
 
 const BrandDashboard = () => {
   const { profile } = useAuth();
+
+  if (profile && !profile.onboarding_completed) {
+    return <Navigate to="/onboarding/brand" replace />;
+  }
 
   // First fetch brand_profile to get brand_id
   const { data: brandProfile } = useQuery({
