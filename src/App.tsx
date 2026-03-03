@@ -18,6 +18,7 @@ import Dashboard from "./pages/Dashboard";
 import CreateCampaign from "./pages/CreateCampaign";
 import CreatorDiscovery from "./pages/CreatorDiscovery";
 import PublicCreators from "./pages/PublicCreators";
+import AuthCallback from "./pages/AuthCallback";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -39,6 +40,7 @@ const AppContent = () => {
         <Route path="/creators" element={<PublicCreators />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/auth/callback" element={<AuthCallback />} />
         <Route path="/select-role" element={<SelectRole />} />
         <Route path="/onboarding/creator" element={<CreatorOnboarding />} />
         <Route path="/onboarding/brand" element={<BrandOnboarding />} />
