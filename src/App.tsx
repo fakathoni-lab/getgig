@@ -19,6 +19,9 @@ import CreateCampaign from "./pages/CreateCampaign";
 import CreatorDiscovery from "./pages/CreatorDiscovery";
 import PublicCreators from "./pages/PublicCreators";
 import AuthCallback from "./pages/AuthCallback";
+import BrandCampaigns from "./pages/BrandCampaigns";
+import BrandPayments from "./pages/BrandPayments";
+import DashboardSettings from "./pages/DashboardSettings";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -61,6 +64,14 @@ const AppContent = () => {
           }
         />
         <Route
+          path="/dashboard/campaigns"
+          element={
+            <ProtectedRoute>
+              <BrandCampaigns />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/dashboard/discover"
           element={
             <ProtectedRoute requireRole="brand">
@@ -69,10 +80,18 @@ const AppContent = () => {
           }
         />
         <Route
-          path="/dashboard/campaigns"
+          path="/dashboard/payments"
           element={
-            <ProtectedRoute requireRole="creator">
-              <Dashboard />
+            <ProtectedRoute requireRole="brand">
+              <BrandPayments />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/settings"
+          element={
+            <ProtectedRoute>
+              <DashboardSettings />
             </ProtectedRoute>
           }
         />
