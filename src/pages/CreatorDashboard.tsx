@@ -1,6 +1,7 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { Navigate } from "react-router-dom";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +17,11 @@ const appStatusColors: Record<string, string> = {
 
 const CreatorDashboard = () => {
   const { profile } = useAuth();
+
+  // Redirect to onboarding if not completed
+  if (profile && !profile.onboarding_completed) {
+    return <Navigate to="/onboarding/creator" replace />;
+  }
 
   // Get creator profile
   const { data: creator } = useQuery({
