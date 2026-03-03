@@ -2,6 +2,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { LogOut, LayoutDashboard, Search, User, CreditCard } from "lucide-react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
+import NotificationBell from "@/components/NotificationBell";
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const { user, role, profile, signOut } = useAuth();
@@ -31,9 +32,12 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
     <div className="min-h-screen bg-background flex">
       {/* Sidebar */}
       <aside className="w-64 border-r border-border bg-card hidden md:flex flex-col">
-        <div className="p-6 border-b border-border">
-          <Link to="/" className="text-xl font-extrabold text-primary">Giggo</Link>
-          <p className="text-xs text-muted-foreground capitalize mt-1">{role} account</p>
+        <div className="p-6 border-b border-border flex items-center justify-between">
+          <div>
+            <Link to="/" className="text-xl font-extrabold text-primary">Giggo</Link>
+            <p className="text-xs text-muted-foreground capitalize mt-1">{role} account</p>
+          </div>
+          <NotificationBell />
         </div>
         <nav className="flex-1 p-4 space-y-1">
           {navItems.map((item) => (
@@ -71,9 +75,12 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
       <div className="flex-1 flex flex-col">
         <header className="md:hidden border-b border-border px-4 py-3 flex items-center justify-between bg-card">
           <Link to="/" className="text-lg font-extrabold text-primary">Giggo</Link>
-          <Button variant="ghost" size="sm" onClick={handleSignOut}>
-            <LogOut className="h-4 w-4" />
-          </Button>
+          <div className="flex items-center gap-1">
+            <NotificationBell />
+            <Button variant="ghost" size="sm" onClick={handleSignOut}>
+              <LogOut className="h-4 w-4" />
+            </Button>
+          </div>
         </header>
         {/* Mobile nav */}
         <nav className="md:hidden flex border-b border-border bg-card overflow-x-auto">
