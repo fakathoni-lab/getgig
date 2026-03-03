@@ -1,90 +1,183 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import dashboardHero from "@/assets/dashboard-hero.png";
 
 const GiggoHero = () => {
   const { t } = useTranslation("landing");
   const navigate = useNavigate();
-  const stats = t("hero.stats", { returnObjects: true }) as Array<{ icon: string; label: string }>;
 
   return (
-    <section className="relative pt-28 pb-20 px-4 overflow-hidden">
-      <div className="decorative-circle w-72 h-72 -top-20 -right-20 opacity-60" />
-      <div className="decorative-circle-strong w-48 h-48 top-40 -left-16" />
+    <section className="relative pt-28 pb-16 lg:pt-36 lg:pb-24 px-4 overflow-hidden">
+      {/* Decorative blobs */}
+      <div className="absolute -top-32 -left-32 w-[420px] h-[420px] rounded-full bg-primary/10 blur-3xl pointer-events-none" />
+      <div className="absolute top-20 right-0 w-[300px] h-[300px] rounded-full bg-primary/15 blur-2xl pointer-events-none" />
+      <div className="absolute bottom-0 left-1/3 w-[200px] h-[200px] rounded-full bg-primary/8 blur-3xl pointer-events-none" />
 
-      <div className="container mx-auto text-center max-w-4xl relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-3 mb-8"
-        >
-          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-card border border-border text-sm font-medium text-foreground shadow-sm">
-            {t("hero.app_store")}
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-card border border-border text-sm font-medium text-foreground shadow-sm">
-            {t("hero.google_play")}
-          </span>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] mb-6 text-foreground"
-        >
-          {t("hero.headline_1")}{" "}
-          <br />
-          <span className="text-gradient">{t("hero.headline_2")}</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
-          {t("hero.subtitle_1")}
-          <br className="hidden md:block" />
-          {t("hero.subtitle_2")}
-          <br className="hidden md:block" />
-          {t("hero.subtitle_3")}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-col items-center gap-5"
-        >
-          <Button size="lg" className="text-base px-10 py-7 rounded-full font-bold gap-2 glow-primary text-lg" onClick={() => navigate("/signup")}>
-            {t("hero.cta")} <ArrowRight size={20} />
-          </Button>
-
-          <div className="flex items-center gap-2">
-            <div className="flex -space-x-2">
-              {["R", "A", "D"].map((letter, i) => (
-                <div key={i} className="w-8 h-8 rounded-full bg-primary/20 border-2 border-card flex items-center justify-center text-xs font-bold text-primary">
-                  {letter}
-                </div>
+      <div className="container mx-auto relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left — Copy */}
+          <div className="max-w-xl">
+            {/* Trust badges */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="flex flex-wrap items-center gap-2 mb-8"
+            >
+              {["🎬 TikTok", "📸 Instagram", "▶️ YouTube"].map((badge) => (
+                <span
+                  key={badge}
+                  className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-sm"
+                >
+                  {badge}
+                </span>
               ))}
-            </div>
-            <p className="text-sm text-muted-foreground">{t("hero.social_proof")}</p>
-          </div>
-        </motion.div>
+            </motion.div>
 
+            {/* Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight mb-6 text-foreground"
+            >
+              {t("hero.headline_1")}{" "}
+              <span className="text-gradient">{t("hero.headline_2")}</span>
+            </motion.h1>
+
+            {/* Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.16 }}
+              className="text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-md"
+            >
+              {t("hero.subtitle_1")}{" "}
+              {t("hero.subtitle_2")}{" "}
+              {t("hero.subtitle_3")}
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.24 }}
+              className="flex flex-wrap items-center gap-4 mb-10"
+            >
+              <Button
+                size="lg"
+                className="text-base px-8 py-6 rounded-full font-bold gap-2 glow-primary"
+                onClick={() => navigate("/signup")}
+              >
+                {t("hero.cta")} <ArrowRight size={18} />
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="text-base px-8 py-6 rounded-full font-bold gap-2 border-border hover:bg-accent"
+                onClick={() => {
+                  document.getElementById("cara-kerja")?.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
+                <Play size={16} className="text-primary" />
+                {t("hero.secondary_cta")}
+              </Button>
+            </motion.div>
+
+            {/* Social proof */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.32 }}
+              className="flex items-center gap-3"
+            >
+              <div className="flex -space-x-2.5">
+                {["R", "A", "D", "K"].map((letter, i) => (
+                  <div
+                    key={i}
+                    className="w-9 h-9 rounded-full bg-primary/15 border-2 border-card flex items-center justify-center text-xs font-bold text-primary"
+                  >
+                    {letter}
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground font-medium">
+                {t("hero.social_proof")}
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Right — Dashboard mockup */}
+          <motion.div
+            initial={{ opacity: 0, x: 40, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="relative hidden lg:block"
+          >
+            {/* Glow behind the card */}
+            <div className="absolute inset-0 bg-primary/10 rounded-3xl blur-3xl scale-90 pointer-events-none" />
+
+            {/* Main dashboard card */}
+            <div className="relative glass-card-strong p-2 rounded-2xl shadow-2xl">
+              <img
+                src={dashboardHero}
+                alt="Giggo Dashboard Preview"
+                className="w-full rounded-xl"
+                loading="eager"
+              />
+            </div>
+
+            {/* Floating stat cards */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="absolute -bottom-6 -left-8 glass-card p-4 rounded-xl shadow-lg"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center text-lg">
+                  ⚡
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground font-medium">Avg. Turnaround</p>
+                  <p className="text-sm font-bold text-foreground">24 Hours</p>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.7 }}
+              className="absolute -top-4 -right-6 glass-card p-4 rounded-xl shadow-lg"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center text-lg">
+                  🏆
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground font-medium">Verified Creators</p>
+                  <p className="text-sm font-bold text-foreground">500K+</p>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Bottom stats bar */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-12 flex flex-wrap justify-center gap-4"
+          className="mt-16 lg:mt-20 flex flex-wrap justify-center gap-4"
         >
-          {stats.map((s, i) => (
+          {(t("hero.stats", { returnObjects: true }) as Array<{ icon: string; label: string }>).map((s, i) => (
             <div
               key={i}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-border shadow-sm"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-card border border-border shadow-sm"
             >
               <span className="text-lg">{s.icon}</span>
               <span className="text-sm font-semibold text-foreground">{s.label}</span>
