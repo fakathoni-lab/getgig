@@ -8,12 +8,14 @@ import { DollarSign, TrendingUp, Clock, CheckCircle } from "lucide-react";
 
 const escrowColors: Record<string, string> = {
   pending: "bg-muted text-muted-foreground",
-  funded: "bg-accent text-accent-foreground",
+  funded: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
   held: "bg-primary/10 text-primary",
-  released: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
-  refunded: "bg-destructive/10 text-destructive",
+  released: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
+  refunded: "bg-muted text-muted-foreground",
   disputed: "bg-destructive/10 text-destructive",
 };
+
+const fmt = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
 const CreatorEarnings = () => {
   const { profile } = useAuth();
@@ -58,8 +60,8 @@ const CreatorEarnings = () => {
   const completedPayments = payments.filter((p) => p.escrow_status === "released").length;
 
   const stats = [
-    { label: "Total Earned", value: `Rp ${totalEarned.toLocaleString("id-ID")}`, icon: DollarSign },
-    { label: "Pending Payout", value: `Rp ${pendingAmount.toLocaleString("id-ID")}`, icon: Clock },
+    { label: "Total Earned", value: fmt(totalEarned), icon: DollarSign },
+    { label: "Pending Payout", value: fmt(pendingAmount), icon: Clock },
     { label: "Completed Payments", value: completedPayments, icon: CheckCircle },
     { label: "Total Gigs Paid", value: payments.length, icon: TrendingUp },
   ];
@@ -110,12 +112,12 @@ const CreatorEarnings = () => {
                         {(payment.campaigns as any)?.title || "Campaign"}
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        {new Date(payment.created_at).toLocaleDateString("id-ID")}
+                        {new Date(payment.created_at).toLocaleDateString()}
                       </p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
                       <span className="font-semibold text-foreground">
-                        Rp {Number(payment.creator_payout).toLocaleString("id-ID")}
+                        {fmt(Number(payment.creator_payout))}
                       </span>
                       <Badge className={escrowColors[payment.escrow_status] || ""}>
                         {payment.escrow_status}
