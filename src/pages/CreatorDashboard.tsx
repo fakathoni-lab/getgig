@@ -1,12 +1,13 @@
 import { useAuth } from "@/contexts/AuthContext";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Navigate } from "react-router-dom";
+import { Navigate, Link } from "react-router-dom";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Star, Briefcase, TrendingUp, DollarSign, Clock } from "lucide-react";
+import { Star, Briefcase, TrendingUp, DollarSign, Clock, XCircle } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const appStatusColors: Record<string, string> = {
   pending: "bg-accent text-accent-foreground",
