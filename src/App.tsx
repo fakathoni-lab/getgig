@@ -89,6 +89,14 @@ const AppContent = () => {
           }
         />
         <Route
+          path="/dashboard/earnings"
+          element={
+            <ProtectedRoute requireRole="creator">
+              <CreatorEarnings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/dashboard/settings"
           element={
             <ProtectedRoute>
