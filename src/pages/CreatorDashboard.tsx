@@ -18,6 +18,8 @@ const appStatusColors: Record<string, string> = {
 
 const CreatorDashboard = () => {
   const { profile } = useAuth();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   // Redirect to onboarding if not completed
   if (profile && !profile.onboarding_completed) {
