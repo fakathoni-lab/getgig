@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import InviteToCampaignModal from "@/components/creators/InviteToCampaignModal";
+import TrustScoreRadar from "@/components/creators/TrustScoreRadar";
 import {
   Star, Users, TrendingUp, Clock, ShieldCheck, CheckCircle2,
   ArrowLeft, Send, Briefcase, ExternalLink,
