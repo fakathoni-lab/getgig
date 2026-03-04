@@ -47,6 +47,9 @@ const AppContent = () => {
         <Route path="/" element={<Index />} />
         <Route path="/creators" element={<ProtectedRoute requireRole="brand"><FindCreators /></ProtectedRoute>} />
         <Route path="/creators/:id" element={<ProtectedRoute requireRole="brand"><CreatorProfile /></ProtectedRoute>} />
+        <Route path="/campaigns" element={<ProtectedRoute requireRole="creator"><DashboardCampaigns /></ProtectedRoute>} />
+        <Route path="/campaigns/:id" element={<ProtectedRoute requireRole="creator"><CampaignDetail /></ProtectedRoute>} />
+        <Route path="/my-work" element={<ProtectedRoute requireRole="creator"><MyWork /></ProtectedRoute>} />
         <Route path="/public-creators" element={<PublicCreators />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
