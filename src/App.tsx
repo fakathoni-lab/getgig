@@ -68,7 +68,7 @@ const AppContent = () => {
           path="/dashboard/campaigns"
           element={
             <ProtectedRoute>
-              <BrandCampaigns />
+              <DashboardCampaigns />
             </ProtectedRoute>
           }
         />
