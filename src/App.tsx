@@ -18,6 +18,8 @@ import Dashboard from "./pages/Dashboard";
 import CreateCampaign from "./pages/CreateCampaign";
 import CreatorDiscovery from "./pages/CreatorDiscovery";
 import PublicCreators from "./pages/PublicCreators";
+import FindCreators from "./pages/FindCreators";
+import CreatorProfile from "./pages/CreatorProfile";
 import AuthCallback from "./pages/AuthCallback";
 import DashboardCampaigns from "./pages/DashboardCampaigns";
 import CampaignDetail from "./pages/CampaignDetail";
@@ -42,7 +44,9 @@ const AppContent = () => {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Index />} />
-        <Route path="/creators" element={<PublicCreators />} />
+        <Route path="/creators" element={<ProtectedRoute requireRole="brand"><FindCreators /></ProtectedRoute>} />
+        <Route path="/creators/:id" element={<ProtectedRoute requireRole="brand"><CreatorProfile /></ProtectedRoute>} />
+        <Route path="/public-creators" element={<PublicCreators />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/auth/callback" element={<AuthCallback />} />

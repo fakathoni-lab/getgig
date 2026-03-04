@@ -594,7 +594,12 @@ export type Database = {
     }
     Enums: {
       app_role: "brand" | "creator"
-      application_status: "pending" | "accepted" | "rejected" | "withdrawn"
+      application_status:
+        | "pending"
+        | "accepted"
+        | "rejected"
+        | "withdrawn"
+        | "invited"
       campaign_status:
         | "draft"
         | "active"
@@ -751,7 +756,13 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["brand", "creator"],
-      application_status: ["pending", "accepted", "rejected", "withdrawn"],
+      application_status: [
+        "pending",
+        "accepted",
+        "rejected",
+        "withdrawn",
+        "invited",
+      ],
       campaign_status: [
         "draft",
         "active",
