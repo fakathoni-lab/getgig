@@ -19,8 +19,9 @@ import CreateCampaign from "./pages/CreateCampaign";
 import CreatorDiscovery from "./pages/CreatorDiscovery";
 import PublicCreators from "./pages/PublicCreators";
 import AuthCallback from "./pages/AuthCallback";
-import BrandCampaigns from "./pages/BrandCampaigns";
+import DashboardCampaigns from "./pages/DashboardCampaigns";
 import BrandPayments from "./pages/BrandPayments";
+import CreatorEarnings from "./pages/CreatorEarnings";
 import DashboardSettings from "./pages/DashboardSettings";
 import NotFound from "./pages/NotFound";
 
@@ -67,7 +68,7 @@ const AppContent = () => {
           path="/dashboard/campaigns"
           element={
             <ProtectedRoute>
-              <BrandCampaigns />
+              <DashboardCampaigns />
             </ProtectedRoute>
           }
         />
@@ -84,6 +85,14 @@ const AppContent = () => {
           element={
             <ProtectedRoute requireRole="brand">
               <BrandPayments />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/earnings"
+          element={
+            <ProtectedRoute requireRole="creator">
+              <CreatorEarnings />
             </ProtectedRoute>
           }
         />

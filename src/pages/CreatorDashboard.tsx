@@ -1,12 +1,13 @@
 import { useAuth } from "@/contexts/AuthContext";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Navigate } from "react-router-dom";
+import { Navigate, Link } from "react-router-dom";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Star, Briefcase, TrendingUp, DollarSign, Clock } from "lucide-react";
+import { Star, Briefcase, TrendingUp, DollarSign, Clock, XCircle } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const appStatusColors: Record<string, string> = {
   pending: "bg-accent text-accent-foreground",
@@ -17,13 +18,13 @@ const appStatusColors: Record<string, string> = {
 
 const CreatorDashboard = () => {
   const { profile } = useAuth();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
 
-  // Redirect to onboarding if not completed
   if (profile && !profile.onboarding_completed) {
     return <Navigate to="/onboarding/creator" replace />;
   }
 
-  // Get creator profile
   const { data: creator } = useQuery({
     queryKey: ["creator-profile", profile?.id],
     queryFn: async () => {
@@ -38,7 +39,6 @@ const CreatorDashboard = () => {
     enabled: !!profile?.id,
   });
 
-  // Get applications
   const { data: applications = [] } = useQuery({
     queryKey: ["creator-applications", creator?.id],
     queryFn: async () => {
@@ -54,7 +54,6 @@ const CreatorDashboard = () => {
     enabled: !!creator?.id,
   });
 
-  // Get available campaigns
   const { data: availableCampaigns = [] } = useQuery({
     queryKey: ["available-campaigns"],
     queryFn: async () => {
@@ -64,9 +63,23 @@ const CreatorDashboard = () => {
         .eq("is_public", true)
         .in("status", ["active", "open"])
         .order("created_at", { ascending: false })
-        .limit(10);
+        .limit(5);
       if (error) throw error;
       return data;
+    },
+  });
+
+  const withdrawMutation = useMutation({
+    mutationFn: async (appId: string) => {
+      const { error } = await supabase
+        .from("campaign_applications")
+        .update({ status: "withdrawn" })
+        .eq("id", appId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast({ title: "Application withdrawn" });
+      queryClient.invalidateQueries({ queryKey: ["creator-applications"] });
     },
   });
 
@@ -74,10 +87,10 @@ const CreatorDashboard = () => {
   const pendingApps = applications.filter((a) => a.status === "pending").length;
 
   const stats = [
-    { label: "Trust Score", value: creator ? Number(creator.trust_score).toFixed(1) : "0.0", icon: Star, color: "text-primary" },
-    { label: "Trust Tier", value: creator?.trust_tier || "bronze", icon: DollarSign, color: "text-primary" },
-    { label: "Active Deals", value: acceptedApps, icon: TrendingUp, color: "text-primary" },
-    { label: "Pending Apps", value: pendingApps, icon: Clock, color: "text-primary" },
+    { label: "Trust Score", value: creator ? Number(creator.trust_score).toFixed(1) : "0.0", icon: Star },
+    { label: "Trust Tier", value: creator?.trust_tier || "bronze", icon: DollarSign },
+    { label: "Active Deals", value: acceptedApps, icon: TrendingUp },
+    { label: "Pending Apps", value: pendingApps, icon: Clock },
   ];
 
   return (
@@ -88,14 +101,13 @@ const CreatorDashboard = () => {
           <p className="text-muted-foreground">Track your gigs, earnings, and reputation</p>
         </div>
 
-        {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {stats.map((stat) => (
             <Card key={stat.label}>
               <CardContent className="p-5">
                 <div className="flex items-center gap-3">
                   <div className="rounded-xl bg-primary/10 p-2.5">
-                    <stat.icon className={`h-5 w-5 ${stat.color}`} />
+                    <stat.icon className="h-5 w-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-2xl font-extrabold text-foreground capitalize">{stat.value}</p>
@@ -108,7 +120,6 @@ const CreatorDashboard = () => {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6">
-          {/* My Applications */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -118,7 +129,12 @@ const CreatorDashboard = () => {
             </CardHeader>
             <CardContent>
               {applications.length === 0 ? (
-                <p className="text-center text-muted-foreground py-8">No applications yet. Browse campaigns to get started!</p>
+                <div className="text-center py-8">
+                  <p className="text-muted-foreground mb-3">No applications yet.</p>
+                  <Button asChild size="sm">
+                    <Link to="/dashboard/campaigns">Browse Campaigns</Link>
+                  </Button>
+                </div>
               ) : (
                 <div className="space-y-3">
                   {applications.slice(0, 5).map((app: any) => (
@@ -129,7 +145,21 @@ const CreatorDashboard = () => {
                           {app.proposed_rate ? `Rp ${Number(app.proposed_rate).toLocaleString("id-ID")}` : "No rate proposed"}
                         </p>
                       </div>
-                      <Badge className={appStatusColors[app.status] || ""}>{app.status}</Badge>
+                      <div className="flex items-center gap-2">
+                        <Badge className={appStatusColors[app.status] || ""}>{app.status}</Badge>
+                        {app.status === "pending" && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 text-muted-foreground hover:text-destructive"
+                            onClick={() => withdrawMutation.mutate(app.id)}
+                            disabled={withdrawMutation.isPending}
+                            title="Withdraw"
+                          >
+                            <XCircle className="h-4 w-4" />
+                          </Button>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -137,12 +167,14 @@ const CreatorDashboard = () => {
             </CardContent>
           </Card>
 
-          {/* Available Campaigns */}
           <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2">
                 <Briefcase className="h-5 w-5 text-primary" /> Available Campaigns
               </CardTitle>
+              <Button asChild variant="outline" size="sm">
+                <Link to="/dashboard/campaigns">View All</Link>
+              </Button>
             </CardHeader>
             <CardContent>
               {availableCampaigns.length === 0 ? (
@@ -160,11 +192,6 @@ const CreatorDashboard = () => {
                         ) : null}
                       </div>
                       <p className="text-sm text-muted-foreground line-clamp-1">{campaign.description || "No description"}</p>
-                      {campaign.deadline && (
-                        <p className="text-xs text-muted-foreground mt-1">
-                          Deadline: {new Date(campaign.deadline).toLocaleDateString("id-ID")}
-                        </p>
-                      )}
                     </div>
                   ))}
                 </div>
