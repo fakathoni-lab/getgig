@@ -239,7 +239,14 @@ const BrandCampaignDetail = () => {
             <h1 className="text-2xl font-extrabold text-foreground">{campaign.title}</h1>
             <p className="text-muted-foreground">{campaign.description || "No description"}</p>
           </div>
-          <Badge variant="outline" className="capitalize">{campaign.status}</Badge>
+          <div className="flex items-center gap-2">
+            <Button asChild variant="outline" size="sm">
+              <Link to={`/dashboard/campaigns/${id}/review`}>
+                <FileText className="h-4 w-4 mr-1" /> Review Deliverables
+              </Link>
+            </Button>
+            <Badge variant="outline" className="capitalize">{campaign.status}</Badge>
+          </div>
         </div>
 
         {/* Stats */}

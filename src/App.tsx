@@ -27,6 +27,7 @@ import BrandPayments from "./pages/BrandPayments";
 import CreatorEarnings from "./pages/CreatorEarnings";
 import DashboardSettings from "./pages/DashboardSettings";
 import MyWork from "./pages/MyWork";
+import BrandDeliverableReview from "./pages/BrandDeliverableReview";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -86,6 +87,14 @@ const AppContent = () => {
           element={
             <ProtectedRoute>
               <CampaignDetail />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/campaigns/:id/review"
+          element={
+            <ProtectedRoute requireRole="brand">
+              <BrandDeliverableReview />
             </ProtectedRoute>
           }
         />

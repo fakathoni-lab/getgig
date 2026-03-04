@@ -1,1 +1,4 @@
 project_id = "sgqmlxwqfahtxttknfbd"
+
+[functions.release-payment]
+verify_jwt = false
