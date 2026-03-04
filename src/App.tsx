@@ -18,6 +18,8 @@ import Dashboard from "./pages/Dashboard";
 import CreateCampaign from "./pages/CreateCampaign";
 import CreatorDiscovery from "./pages/CreatorDiscovery";
 import PublicCreators from "./pages/PublicCreators";
+import FindCreators from "./pages/FindCreators";
+import CreatorProfile from "./pages/CreatorProfile";
 import AuthCallback from "./pages/AuthCallback";
 import DashboardCampaigns from "./pages/DashboardCampaigns";
 import CampaignDetail from "./pages/CampaignDetail";
