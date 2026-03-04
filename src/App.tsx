@@ -44,7 +44,9 @@ const AppContent = () => {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Index />} />
-        <Route path="/creators" element={<PublicCreators />} />
+        <Route path="/creators" element={<ProtectedRoute requireRole="brand"><FindCreators /></ProtectedRoute>} />
+        <Route path="/creators/:id" element={<ProtectedRoute requireRole="brand"><CreatorProfile /></ProtectedRoute>} />
+        <Route path="/public-creators" element={<PublicCreators />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
