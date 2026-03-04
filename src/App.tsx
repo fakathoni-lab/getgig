@@ -26,6 +26,7 @@ import CampaignDetail from "./pages/CampaignDetail";
 import BrandPayments from "./pages/BrandPayments";
 import CreatorEarnings from "./pages/CreatorEarnings";
 import DashboardSettings from "./pages/DashboardSettings";
+import MyWork from "./pages/MyWork";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
