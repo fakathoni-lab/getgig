@@ -91,6 +91,14 @@ const AppContent = () => {
           }
         />
         <Route
+          path="/dashboard/campaigns/:id/review"
+          element={
+            <ProtectedRoute requireRole="brand">
+              <BrandDeliverableReview />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/dashboard/discover"
           element={
             <ProtectedRoute requireRole="brand">

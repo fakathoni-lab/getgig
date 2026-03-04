@@ -43,6 +43,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const creatorNav = [
     { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { label: "Browse Campaigns", href: "/dashboard/campaigns", icon: Search },
+    { label: "My Work", href: "/my-work", icon: Briefcase },
     { label: "Earnings", href: "/dashboard/earnings", icon: CreditCard },
     { label: "Settings", href: "/dashboard/settings", icon: Settings },
   ];
