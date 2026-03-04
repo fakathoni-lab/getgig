@@ -148,6 +148,21 @@ Deno.serve(async (req) => {
       related_entity_id: deliverable_id,
     });
 
+    // Trigger trust score recalculation
+    try {
+      const baseUrl = Deno.env.get("SUPABASE_URL")!;
+      await fetch(`${baseUrl}/functions/v1/calculate-trust-score`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+        },
+        body: JSON.stringify({ creator_id: payment.creator_id }),
+      });
+    } catch (e) {
+      console.error("Trust score recalc failed (non-blocking):", e);
+    }
+
     return new Response(JSON.stringify({ success: true }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

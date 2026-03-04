@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import InviteToCampaignModal from "@/components/creators/InviteToCampaignModal";
+import TrustScoreRadar from "@/components/creators/TrustScoreRadar";
 import {
   Star, Users, TrendingUp, Clock, ShieldCheck, CheckCircle2,
   ArrowLeft, Send, Briefcase, ExternalLink,
@@ -157,13 +158,19 @@ const CreatorProfile = () => {
               ))}
             </div>
 
+            {/* Trust Score Radar Chart */}
+            <TrustScoreRadar
+              trustScore={Number(creator.trust_score) || 0}
+              trustTier={creator.trust_tier}
+            />
+
             {/* Trust Score Bar */}
             <div className="space-y-2">
               <div className="flex justify-between text-xs">
                 <span className="font-semibold text-muted-foreground uppercase tracking-wider">Trust Score</span>
-                <span className="font-bold text-foreground">{Number(creator.trust_score).toFixed(1)} / 5.0</span>
+                <span className="font-bold text-foreground">{Number(creator.trust_score).toFixed(1)} / 100</span>
               </div>
-              <Progress value={(Number(creator.trust_score) / 5) * 100} className="h-2" />
+              <Progress value={Number(creator.trust_score)} className="h-2" />
             </div>
 
             {/* Badges */}
