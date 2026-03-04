@@ -20,6 +20,7 @@ import CreatorDiscovery from "./pages/CreatorDiscovery";
 import PublicCreators from "./pages/PublicCreators";
 import AuthCallback from "./pages/AuthCallback";
 import DashboardCampaigns from "./pages/DashboardCampaigns";
+import CampaignDetail from "./pages/CampaignDetail";
 import BrandPayments from "./pages/BrandPayments";
 import CreatorEarnings from "./pages/CreatorEarnings";
 import DashboardSettings from "./pages/DashboardSettings";
