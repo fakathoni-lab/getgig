@@ -31,9 +31,9 @@ Deno.serve(async (req) => {
       { global: { headers: { Authorization: authHeader } } }
     );
 
-    const { data: claimsData, error: claimsError } = await supabaseUser.auth.getClaims(
-      authHeader.replace("Bearer ", "")
-    );
+    const token = authHeader.replace("Bearer ", "");
+    const { data: claimsData, error: claimsError } =
+      await supabaseUser.auth.getClaims(token);
     if (claimsError || !claimsData?.claims) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
@@ -51,10 +51,24 @@ Deno.serve(async (req) => {
       );
     }
 
+    // Get brand profile
+    const { data: profile } = await supabaseAdmin
+      .from("profiles")
+      .select("id")
+      .eq("user_id", userId)
+      .single();
+
+    if (!profile) {
+      return new Response(JSON.stringify({ error: "Profile not found" }), {
+        status: 404,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // Verify the brand owns this payment
     const { data: payment, error: payErr } = await supabaseAdmin
       .from("payments")
-      .select("*, campaigns(brand_id, brand_profiles(user_id))")
+      .select("*, campaigns(title, brand_id)")
       .eq("id", payment_id)
       .single();
 
@@ -65,15 +79,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Check ownership via profile
-    const { data: profile } = await supabaseAdmin
-      .from("profiles")
+    // Check brand ownership
+    const { data: brand } = await supabaseAdmin
+      .from("brand_profiles")
       .select("id")
-      .eq("user_id", userId)
+      .eq("user_id", profile.id)
       .single();
 
-    const brandProfile = payment.campaigns?.brand_profiles as any;
-    if (!profile || brandProfile?.user_id !== profile.id) {
+    if (!brand || (payment.campaigns as any)?.brand_id !== brand.id) {
       return new Response(JSON.stringify({ error: "Forbidden" }), {
         status: 403,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -98,7 +111,10 @@ Deno.serve(async (req) => {
     // Release payment
     const { error: relErr } = await supabaseAdmin
       .from("payments")
-      .update({ escrow_status: "released", released_at: new Date().toISOString() })
+      .update({
+        escrow_status: "released",
+        released_at: new Date().toISOString(),
+      })
       .eq("id", payment_id);
 
     if (relErr) throw relErr;
@@ -116,7 +132,7 @@ Deno.serve(async (req) => {
         user_id: creatorProfile.user_id,
         type: "payment_released",
         title: "Payment released! 🎉",
-        body: `Your payment of Rp ${Number(payment.creator_payout).toLocaleString("id-ID")} has been released.`,
+        body: `Your payment of $${(Number(payment.creator_payout) / 100).toFixed(2)} has been released.`,
         related_entity_type: "payment",
         related_entity_id: payment.id,
       });
@@ -136,6 +152,7 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
+    console.error("release-payment error:", err);
     return new Response(JSON.stringify({ error: err.message }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
