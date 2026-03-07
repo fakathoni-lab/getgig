@@ -10,62 +10,62 @@
   "hero": {
     "app_store": "🍎 App Store",
     "google_play": "▶ Google Play",
-    "headline_1": "UGC Ads yang Benar-Benar",
-    "headline_2": "Convert. Dalam Skala.",
-    "subtitle_1": "Berhenti bayar mahal ke agensi untuk konten yang underperform.",
-    "subtitle_2": "Giggo mencocokkan kamu dengan kreator terverifikasi yang kirim video ads high-ROAS",
-    "subtitle_3": "dalam 48 jam — dengan proteksi escrow dan tracking real-time.",
-    "cta": "Dapatkan Video Pertamamu",
+    "headline_1": "Kirim Video Ads High-ROAS",
+    "headline_2": "dalam 48 Jam.",
+    "subtitle": "Giggo mencocokkan brand kamu dengan kreator terverifikasi, melindungi budget dengan escrow, dan kirim UGC siap pakai — cepat.",
+    "cta": "Dapatkan Video Pertamamu Gratis",
     "secondary_cta": "Lihat Cara Kerja",
-    "social_proof": "2.400+ video dikirim kuartal ini",
+    "urgency_badge": "Slot beta terbatas untuk Q2 2026",
+    "positioning": "Infrastruktur Ekonomi Kreator Asia Tenggara",
+    "social_proof": "Gabung 200+ brand yang sudah pakai Giggo",
     "stats": [
-      { "icon": "🎯", "label": "3,2x Avg. ROAS Lift" },
       { "icon": "⚡", "label": "Delivery 48 Jam" },
+      { "icon": "🎯", "label": "3,2x Avg. ROAS Lift" },
       { "icon": "💰", "label": "70% Lebih Murah dari Agensi" }
     ]
   },
   "problem": {
     "label": "MASALAH YANG ADA",
-    "title_1": "Kamu Masih Kelola Kampanye",
-    "title_2": "Influencer Kayak Tahun 2015?",
-    "subtitle": "DM Instagram. WhatsApp. Spreadsheet. Transfer manual. Lalu laporan PowerPoint seminggu kemudian. Setiap langkah adalah titik kegagalan.",
-    "closing": "Ini bukan masalah kreatornya. Ini masalah ketiadaan sistem.",
+    "title_1": "Kamu Kehilangan Uang di Setiap",
+    "title_2": "Kampanye yang Dikelola Manual.",
+    "subtitle": "DM Instagram. WhatsApp. Spreadsheet. Transfer manual. Lalu laporan PowerPoint seminggu kemudian. Agensi charge 30–50% dan deliver dalam 3 minggu. Giggo charge 5–10% dan deliver dalam 48 jam.",
+    "closing": "Ini bukan masalah kreatornya. Ini masalah sistem — dan itu menguras uangmu.",
     "cards": [
       {
         "icon": "😤",
         "title": "Kreator ghosting setelah DP masuk",
-        "desc": "67% brand tidak punya cara objektif mengevaluasi kreator. Keputusan berdasarkan follower — bukan data performa nyata."
+        "desc": "67% brand tidak punya cara objektif evaluasi kreator. Kamu pilih berdasarkan follower — bukan data performa nyata."
       },
       {
         "icon": "⏰",
         "title": "Revisi 3x, kampanye molor 2 minggu",
-        "desc": "38% kampanye pertama butuh lebih dari 2 revisi karena tidak ada sistem brief terstruktur."
+        "desc": "Tanpa brief terstruktur, revisi tanpa akhir. 38% kampanye pertama butuh 2+ revisi sebelum satu aset pun live."
       },
       {
         "icon": "💸",
-        "title": "Bayar di muka, tanpa jaminan deliver",
-        "desc": "Tidak ada escrow, tidak ada proteksi. Brand bayar tanpa jaminan, kreator kerja tanpa kepastian dibayar."
+        "title": "Bayar di muka, berharap yang terbaik",
+        "desc": "Tidak ada escrow, tidak ada proteksi. Kamu bayar tanpa jaminan. Kreator kerja tanpa kepastian dibayar. Semua rugi."
       },
       {
         "icon": "📊",
         "title": "Laporan baru jadi 2 minggu setelah selesai",
-        "desc": "Brand habiskan 15–20 jam/bulan hanya untuk admin kampanye — tanpa satu proses pun yang terotomasi."
+        "desc": "Kamu habiskan 15–20 jam/bulan untuk admin kampanye — bukan strategi. Tanpa satu proses otomatis pun."
       }
     ]
   },
   "features": {
-    "label": "KAPABILITAS PLATFORM",
-    "title_1": "Semua yang Kamu Butuhkan untuk",
-    "title_2": "Scale Operasi UGC",
-    "subtitle": "Giggo menggantikan agensi, spreadsheet, dan workflow manual dengan satu platform yang dibangun untuk UGC berbasis performa dalam skala besar.",
-    "cta": "Mulai Buat Kampanye",
+    "label": "PLATFORM",
+    "title_1": "Satu Platform. Nol Spreadsheet.",
+    "title_2": "Kontrol Penuh.",
+    "subtitle": "Berhenti tambal sulam workflow kreator pakai DM dan Google Sheet. Giggo urus matching, kontrak, pembayaran, dan reporting — kamu fokus growth.",
+    "cta": "Mulai Kampanye Pertamamu",
     "items": [
-      { "icon": "search", "title": "Penemuan & Matching Kreator", "desc": "Temukan kreator terverifikasi berdasarkan niche, riwayat performa, dan kecocokan brand. AI matching kirim kandidat terbaik dalam hitungan menit — bukan minggu.", "metric": "Trust Score 8 dimensi" },
-      { "icon": "dashboard", "title": "Hub Manajemen Kampanye", "desc": "Jalankan banyak kampanye dari satu dashboard. Pantau timeline, deliverable, dan status kreator di setiap proyek aktif secara real-time.", "metric": "Kampanye tanpa batas" },
-      { "icon": "fileText", "title": "Otomasi Brief & Workflow", "desc": "Standarisasi brief, auto-generate kontrak, dan enforce deadline. Setiap kampanye ikuti proses yang repeatable dan quality-controlled.", "metric": "70% lebih hemat waktu" },
-      { "icon": "barChart", "title": "Analitik Performa", "desc": "Ukur ROAS, engagement rate, dan performa konten per kreator. Export laporan siap presentasi C-suite dalam satu klik.", "metric": "3,2x avg. ROAS lift" },
-      { "icon": "shield", "title": "Lisensi Aman & Escrow", "desc": "Hak konten terdokumentasi dari hari pertama. Escrow melindungi kedua pihak — kreator dibayar saat approve, brand dapat jaminan delivery.", "metric": "100% proteksi pembayaran" },
-      { "icon": "zap", "title": "Konten Siap dalam 48 Jam", "desc": "Workflow terstruktur dan enforcement deadline berarti kamu dapat UGC production-ready dalam 48 jam — bukan 2–3 minggu.", "metric": "Turnaround 48 jam" }
+      { "icon": "search", "title": "Penemuan & Matching Kreator", "desc": "Temukan kreator terverifikasi berdasarkan niche, performa, dan kecocokan brand. AI matching kirim kandidat terbaik dalam menit — bukan minggu DM.", "metric": "Trust Score 8 dimensi" },
+      { "icon": "dashboard", "title": "Pusat Komando Kampanye", "desc": "Jalankan semua kampanye dari satu dashboard. Pantau timeline, deliverable, dan status kreator real-time — tidak perlu lagi kejar status update.", "metric": "Kampanye tanpa batas" },
+      { "icon": "fileText", "title": "Otomasi Brief & Workflow", "desc": "Berhenti tulis brief dari nol. Template, kontrak otomatis, dan enforcement deadline bikin kampanye ke-10 semulus yang pertama.", "metric": "70% lebih hemat waktu" },
+      { "icon": "barChart", "title": "Analitik Performa", "desc": "Tahu persis kreator mana yang drive hasil. Ukur ROAS, engagement, dan performa konten per kreator. Export laporan siap presentasi dalam satu klik.", "metric": "Real-time ROAS tracking" },
+      { "icon": "shield", "title": "Escrow & Lisensi Konten", "desc": "Budget kamu terlindungi dari hari pertama. Kreator dibayar saat approve, kamu dapat jaminan delivery. Hak konten terdokumentasi otomatis.", "metric": "100% proteksi pembayaran" },
+      { "icon": "zap", "title": "Konten Siap dalam 48 Jam", "desc": "Workflow terstruktur dan enforcement deadline berarti UGC production-ready dalam 48 jam — bukan 2–3 minggu. Ini bukan typo.", "metric": "Turnaround 48 jam" }
     ]
   },
   "how_it_works": {
@@ -73,55 +73,55 @@
     "title_1": "Dari Nol ke Kampanye Live",
     "title_2": "dalam 3 Langkah",
     "steps": [
-      { "num": "1", "icon": "🔍", "title": "Temukan Kreator", "desc": "AI kami mencocokkan brand kamu dengan kreator yang paling relevan berdasarkan data — bukan feeling." },
-      { "num": "2", "icon": "✍️", "title": "Setujui & Kontrak", "desc": "Brief terstruktur, kontrak digital otomatis, escrow aktif. Semua terdokumentasi sebelum kreator mulai kerja." },
-      { "num": "3", "icon": "🚀", "title": "Pantau & Bayar", "desc": "Monitor kampanye real-time. Kreator selesai → kamu approve → pembayaran cair dalam 24 jam." }
+      { "num": "1", "icon": "🔍", "title": "Temukan Kreator", "desc": "AI mencocokkan brand kamu dengan kreator paling relevan berdasarkan data — bukan feeling. Review Trust Score sebelum hire siapa pun." },
+      { "num": "2", "icon": "✍️", "title": "Brief, Kontrak, Dana", "desc": "Brief terstruktur, kontrak digital otomatis, escrow aktif. Semua terdokumentasi dan terlindungi sebelum kreator mulai kerja." },
+      { "num": "3", "icon": "🚀", "title": "Review & Cairkan Pembayaran", "desc": "Kreator deliver → kamu review → approve → pembayaran cair dalam 24 jam. Tracking real-time sepanjang proses." }
     ]
   },
   "benefits": {
-    "label": "MANFAAT NYATA",
-    "title_1": "Untuk Brand. Untuk Kreator.",
-    "title_2": "Untuk Semua.",
+    "label": "KENAPA GIGGO",
+    "title_1": "Apa yang Berubah Saat Kamu",
+    "title_2": "Pindah ke Giggo.",
     "tab_brand": "Untuk Brand ✓",
     "tab_creator": "Untuk Kreator",
     "brand": [
-      { "title": "Hemat 15–20 jam/bulan", "desc": "Semua admin kampanye terotomasi — dari matching hingga laporan." },
-      { "title": "Nol risiko ghosting", "desc": "Escrow aktif memastikan kreator baru dibayar setelah deliverable kamu setujui." },
-      { "title": "Pilih kreator dengan data, bukan feeling", "desc": "Trust Score 8 dimensi tersedia sebelum kamu hire satu pun kreator." },
-      { "title": "Laporan instan siap presentasi", "desc": "Dashboard real-time. Tidak perlu buat PowerPoint manual lagi." }
+      { "title": "Dapatkan kembali 15–20 jam setiap bulan", "desc": "Matching, brief, kontrak, pembayaran, reporting — semua otomatis. Habiskan waktu untuk strategi, bukan admin." },
+      { "title": "Nol ghosting, delivery terjamin", "desc": "Escrow tahan dana sampai kamu approve. Tidak perlu lagi bayar di muka dan berharap yang terbaik." },
+      { "title": "Pilih kreator dengan data, bukan insting", "desc": "Trust Score 8 dimensi beri gambaran performa lengkap sebelum kamu hire satu pun kreator." },
+      { "title": "Dashboard real-time, bukan PowerPoint", "desc": "Analitik kampanye update live. Export laporan siap presentasi dalam satu klik — tanpa assembly manual." }
     ],
     "creator": [
-      { "title": "Dibayar dalam 24–48 jam", "desc": "Bukan 14–30 hari. Cash flow kamu akhirnya bisa diprediksi." },
-      { "title": "Kontrak digital yang melindungimu", "desc": "Legally enforceable. Bukan screenshot WhatsApp." },
-      { "title": "Bangun reputasi yang portable", "desc": "Trust Score berkembang setiap gig — aset karir nyata yang dibawa ke mana-mana." },
-      { "title": "Tahu berapa kamu seharusnya charge", "desc": "Revenue Intelligence Engine tunjukkan nilai pasar kamu berdasarkan data nyata." }
+      { "title": "Dibayar 24–48 jam, bukan 14–30 hari", "desc": "Cash flow yang bisa diprediksi berarti kamu bisa fokus bikin konten, bukan ngejar invoice." },
+      { "title": "Kontrak digital yang benar-benar melindungi", "desc": "Perjanjian legally enforceable. Bukan screenshot WhatsApp yang tidak bisa dibawa ke pengadilan." },
+      { "title": "Bangun reputasi yang ikut kamu ke mana-mana", "desc": "Trust Score berkembang setiap gig — aset karir portable yang buka peluang lebih baik." },
+      { "title": "Tahu nilai pasar kamu yang sebenarnya", "desc": "Revenue Intelligence tunjukkan berapa seharusnya kamu charge berdasarkan data pasar nyata. Berhenti undercharge." }
     ]
   },
   "testimonials": {
-    "label": "TESTIMONIAL",
-    "title": "Mereka Sudah Merasakannya.",
+    "label": "HASIL NYATA",
+    "title": "Brand dan Kreator Sudah Merasakan Hasilnya.",
     "items": [
       {
-        "quote": "Sebelum Giggo, 3 hari seminggu habis untuk follow up kreator dan buat laporan. Sekarang semua berjalan otomatis.",
+        "quote": "Sebelum Giggo, 3 hari seminggu habis untuk follow up kreator dan buat laporan. Sekarang semua berjalan autopilot.",
         "name": "Riani D.",
         "role": "Brand Manager, FMCG Jakarta",
         "initial": "R"
       },
       {
-        "quote": "Saya pernah kena ghosting kreator setelah bayar DP Rp 15 juta. Dengan Giggo, itu tidak mungkin terjadi.",
+        "quote": "Saya pernah kena ghosting kreator setelah bayar DP Rp 15 juta. Dengan escrow Giggo, itu literally tidak mungkin terjadi.",
         "name": "Bima A.",
         "role": "Founder, D2C Skincare Bandung",
         "initial": "B"
       },
       {
-        "quote": "Revenue Intelligence Giggo buka mata saya — selama ini saya undercharge 40% dari nilai pasar.",
+        "quote": "Revenue Intelligence Giggo buka mata saya — selama ini saya undercharge 40% dari nilai pasar saya.",
         "name": "Indira K.",
         "role": "Content Creator, 280K Followers",
         "initial": "I"
       }
     ],
     "stats": [
-      { "value": "Rp 5M+", "label": "GMV per bulan (proyeksi)" },
+      { "value": "200+", "label": "Brand di platform" },
       { "value": "65%+", "label": "Creator retention 90-hari" },
       { "value": "NPS 50+", "label": "Skor kepuasan brand" }
     ]
@@ -239,19 +239,19 @@
     "label": "FAQ",
     "title": "Pertanyaan yang Sering Ditanyakan",
     "items": [
-      { "q": "Apakah Giggo hanya untuk brand besar?", "a": "Tidak. Ada tier Starter yang gratis untuk semua skala — dari brand SME yang baru mulai hingga enterprise dengan puluhan kampanye per bulan." },
-      { "q": "Apakah kreator di Giggo sudah terverifikasi?", "a": "Ya. Setiap kreator melewati proses verifikasi dan mendapat Trust Score 8 dimensi yang diperbarui setiap kampanye selesai." },
-      { "q": "Bagaimana jika kreator tidak deliver?", "a": "Sistem escrow memastikan dana tidak cair sebelum deliverable kamu setujui. Dispute resolution terdokumentasi dari hari pertama." },
-      { "q": "Kreator yang sudah saya pakai bisa masuk Giggo?", "a": "Tentu. Kamu bisa invite kreator existing. Mereka dapat profil terverifikasi, kontrak digital, dan dibayar lebih cepat." },
-      { "q": "Berapa platform fee-nya?", "a": "5–10% dari GMV kampanye — jauh lebih rendah dari overhead agency konvensional yang bisa 30–50%." }
+      { "q": "Apakah Giggo hanya untuk brand besar?", "a": "Tidak. Paket Starter dirancang untuk brand yang baru mulai dengan UGC. Scale up seiring pertumbuhan — dari SME hingga enterprise dengan puluhan kampanye per bulan." },
+      { "q": "Apakah kreator di Giggo sudah terverifikasi?", "a": "Ya. Setiap kreator melewati verifikasi dan dapat Trust Score 8 dimensi yang diperbarui setiap kampanye selesai. Kamu lihat data performa sebelum hire." },
+      { "q": "Bagaimana jika kreator tidak deliver?", "a": "Sistem escrow memastikan dana tidak cair sampai kamu approve. Dispute resolution terdokumentasi dari hari pertama. Budget kamu selalu terlindungi." },
+      { "q": "Kreator yang sudah saya pakai bisa masuk Giggo?", "a": "Tentu. Invite kreator existing — mereka dapat profil terverifikasi, kontrak digital, dan pembayaran lebih cepat. Lebih baik untuk kedua pihak." },
+      { "q": "Berapa platform fee-nya?", "a": "5–10% dari GMV kampanye — jauh lebih rendah dari overhead agensi konvensional yang 30–50%. Dan kamu dapat escrow, analitik, dan otomasi termasuk." }
     ]
   },
   "cta": {
-    "title_1": "Kampanye influencer pertama",
-    "title_2": "yang benar-benar bekerja untukmu",
-    "title_3": "— dimulai hari ini.",
+    "title_1": "Kampanye berikutnya",
+    "title_2": "bisa live",
+    "title_3": "besok.",
     "subtitle": "Setiap hari tanpa Giggo adalah hari kampanyemu dikelola lewat chat dan transferan. Itu bisa berubah dalam 10 menit.",
-    "button": "Daftar Gratis Sekarang — Setup 10 Menit",
+    "button": "Mulai Kampanye Gratis",
     "note": "Tidak ada kartu kredit · Batalkan kapan saja"
   },
   "footer": {

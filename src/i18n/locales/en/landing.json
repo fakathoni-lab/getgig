@@ -10,62 +10,62 @@
   "hero": {
     "app_store": "🍎 App Store",
     "google_play": "▶ Google Play",
-    "headline_1": "UGC Ads That Actually",
-    "headline_2": "Convert. At Scale.",
-    "subtitle_1": "Stop overpaying agencies for underperforming content.",
-    "subtitle_2": "Giggo matches you with verified creators who ship high-ROAS video ads",
-    "subtitle_3": "in 48 hours — with escrow protection and real-time tracking.",
-    "cta": "Get Your First Video",
+    "headline_1": "Ship High-ROAS Video Ads",
+    "headline_2": "in 48 Hours.",
+    "subtitle": "Giggo matches your brand with vetted creators, protects your budget with escrow, and delivers production-ready UGC — fast.",
+    "cta": "Get Your First Video Free",
     "secondary_cta": "See How It Works",
-    "social_proof": "2,400+ videos delivered this quarter",
+    "urgency_badge": "Limited beta spots for Q2 2026",
+    "positioning": "Southeast Asia's Creator Economy Infrastructure",
+    "social_proof": "Join 200+ brands already on Giggo",
     "stats": [
-      { "icon": "🎯", "label": "3.2x Avg. ROAS Lift" },
       { "icon": "⚡", "label": "48-Hour Delivery" },
+      { "icon": "🎯", "label": "3.2x Avg. ROAS Lift" },
       { "icon": "💰", "label": "70% Lower Than Agencies" }
     ]
   },
   "problem": {
     "label": "THE PROBLEM",
-    "title_1": "Still Managing Influencer",
-    "title_2": "Campaigns Like It's 2015?",
-    "subtitle": "Instagram DMs. WhatsApp. Spreadsheets. Manual transfers. Then a PowerPoint report a week later. Every step is a point of failure.",
-    "closing": "This isn't a creator problem. It's a system problem.",
+    "title_1": "You're Losing Money on Every",
+    "title_2": "Campaign You Run Manually.",
+    "subtitle": "Instagram DMs. WhatsApp. Spreadsheets. Manual transfers. Then a PowerPoint report a week later. Agencies charge 30–50% and deliver in 3 weeks. Giggo charges 5–10% and delivers in 48 hours.",
+    "closing": "This isn't a creator problem. It's a system problem — and it's costing you real money.",
     "cards": [
       {
         "icon": "😤",
         "title": "Creator ghosts after deposit paid",
-        "desc": "67% of brands have no objective way to evaluate creators. Decisions based on followers — not actual performance data."
+        "desc": "67% of brands have no objective way to evaluate creators. You're choosing based on followers — not actual performance data."
       },
       {
         "icon": "⏰",
         "title": "3 revisions, campaign delayed 2 weeks",
-        "desc": "38% of first campaigns need more than 2 revisions due to lack of structured brief systems."
+        "desc": "No structured brief system means endless back-and-forth. 38% of first campaigns need 2+ revisions before a single asset goes live."
       },
       {
         "icon": "💸",
-        "title": "Pay upfront, no delivery guarantee",
-        "desc": "No escrow, no protection. Brands pay without guarantees, creators work without payment certainty."
+        "title": "Pay upfront, hope for the best",
+        "desc": "No escrow, no protection. You pay without guarantees. Creators work without payment certainty. Everyone loses."
       },
       {
         "icon": "📊",
-        "title": "Reports ready 2 weeks after completion",
-        "desc": "Brands spend 15–20 hours/month just on campaign admin — without a single automated process."
+        "title": "Reports ready 2 weeks after campaign ends",
+        "desc": "You're spending 15–20 hours/month on campaign admin — not strategy. Not a single automated process."
       }
     ]
   },
   "features": {
-    "label": "PLATFORM CAPABILITIES",
-    "title_1": "Everything You Need to",
-    "title_2": "Scale UGC Operations",
-    "subtitle": "Giggo replaces your agency, spreadsheets, and manual workflows with a single platform built for performance-driven UGC at scale.",
-    "cta": "Start Building Campaigns",
+    "label": "PLATFORM",
+    "title_1": "One Platform. Zero Spreadsheets.",
+    "title_2": "Full Control.",
+    "subtitle": "Stop duct-taping your creator workflow with DMs and Google Sheets. Giggo handles matching, contracts, payments, and reporting — so you focus on growth.",
+    "cta": "Start Your First Campaign",
     "items": [
-      { "icon": "search", "title": "Creator Discovery & Matching", "desc": "Source vetted creators by niche, performance history, and brand fit. AI-powered matching delivers top candidates in minutes — not weeks of outreach.", "metric": "8-dimension Trust Score" },
-      { "icon": "dashboard", "title": "Campaign Management Hub", "desc": "Run multiple campaigns from one dashboard. Track timelines, deliverables, and creator status across every active project in real time.", "metric": "Unlimited campaigns" },
-      { "icon": "fileText", "title": "Brief & Workflow Automation", "desc": "Standardize briefs, auto-generate contracts, and enforce deadlines. Every campaign follows a repeatable, quality-controlled process.", "metric": "70% less admin time" },
-      { "icon": "barChart", "title": "Performance Analytics", "desc": "Measure ROAS, engagement rates, and content performance per creator. Export C-suite-ready reports in one click.", "metric": "3.2x avg. ROAS lift" },
-      { "icon": "shield", "title": "Secure Licensing & Escrow", "desc": "Content rights are documented from day one. Escrow protects both sides — creators get paid on approval, brands get guaranteed delivery.", "metric": "100% payment protection" },
-      { "icon": "zap", "title": "48-Hour Content Delivery", "desc": "Structured workflows and deadline enforcement mean you get production-ready UGC in 48 hours — not 2–3 weeks.", "metric": "48h turnaround" }
+      { "icon": "search", "title": "Creator Discovery & Matching", "desc": "Find vetted creators by niche, performance, and brand fit. AI matching delivers top candidates in minutes — not weeks of DM outreach.", "metric": "8-dimension Trust Score" },
+      { "icon": "dashboard", "title": "Campaign Command Center", "desc": "Run every campaign from one dashboard. Track timelines, deliverables, and creator status in real time — never chase a status update again.", "metric": "Unlimited campaigns" },
+      { "icon": "fileText", "title": "Brief & Workflow Automation", "desc": "Stop rewriting briefs from scratch. Templates, auto-contracts, and deadline enforcement mean your 10th campaign runs as smoothly as your first.", "metric": "70% less admin time" },
+      { "icon": "barChart", "title": "Performance Analytics", "desc": "Know exactly which creators drive results. Measure ROAS, engagement, and content performance per creator. Export C-suite-ready reports in one click.", "metric": "Real-time ROAS tracking" },
+      { "icon": "shield", "title": "Escrow & Content Licensing", "desc": "Your budget is protected from day one. Creators get paid on approval, you get guaranteed delivery. Content rights are documented automatically.", "metric": "100% payment protection" },
+      { "icon": "zap", "title": "48-Hour Content Delivery", "desc": "Structured workflows and deadline enforcement mean production-ready UGC in 48 hours — not 2–3 weeks. That's not a typo.", "metric": "48h turnaround" }
     ]
   },
   "how_it_works": {
@@ -73,55 +73,55 @@
     "title_1": "From Zero to Live Campaign",
     "title_2": "in 3 Steps",
     "steps": [
-      { "num": "1", "icon": "🔍", "title": "Find Creators", "desc": "Our AI matches your brand with the most relevant creators based on data — not gut feeling." },
-      { "num": "2", "icon": "✍️", "title": "Approve & Contract", "desc": "Structured briefs, automatic digital contracts, active escrow. Everything documented before creators start." },
-      { "num": "3", "icon": "🚀", "title": "Monitor & Pay", "desc": "Monitor campaigns in real-time. Creator delivers → you approve → payment released within 24 hours." }
+      { "num": "1", "icon": "🔍", "title": "Find Creators", "desc": "AI matches your brand with the most relevant creators based on data — not gut feeling. Review Trust Scores before you hire anyone." },
+      { "num": "2", "icon": "✍️", "title": "Brief, Contract, Fund", "desc": "Structured briefs, automatic digital contracts, active escrow. Everything documented and protected before creators start work." },
+      { "num": "3", "icon": "🚀", "title": "Review & Release Payment", "desc": "Creator delivers → you review → approve → payment released within 24 hours. Real-time tracking the whole way." }
     ]
   },
   "benefits": {
-    "label": "REAL BENEFITS",
-    "title_1": "For Brands. For Creators.",
-    "title_2": "For Everyone.",
+    "label": "WHY GIGGO",
+    "title_1": "What Changes When You",
+    "title_2": "Switch to Giggo.",
     "tab_brand": "For Brands ✓",
     "tab_creator": "For Creators",
     "brand": [
-      { "title": "Save 15–20 hours/month", "desc": "All campaign admin automated — from matching to reporting." },
-      { "title": "Zero ghosting risk", "desc": "Active escrow ensures creators are only paid after you approve deliverables." },
-      { "title": "Choose creators with data, not feeling", "desc": "8-dimension Trust Score available before you hire a single creator." },
-      { "title": "Instant presentation-ready reports", "desc": "Real-time dashboard. No more manual PowerPoints." }
+      { "title": "Get 15–20 hours back every month", "desc": "Matching, briefs, contracts, payments, reporting — all automated. Spend time on strategy, not admin." },
+      { "title": "Zero ghosting, guaranteed delivery", "desc": "Escrow holds funds until you approve. No more paying upfront and hoping for the best." },
+      { "title": "Choose creators with data, not instinct", "desc": "8-dimension Trust Score gives you a full performance picture before you hire a single creator." },
+      { "title": "Real-time dashboards, not PowerPoints", "desc": "Campaign analytics update live. Export presentation-ready reports in one click — no manual assembly." }
     ],
     "creator": [
-      { "title": "Paid within 24–48 hours", "desc": "Not 14–30 days. Your cash flow can finally be predictable." },
-      { "title": "Digital contracts that protect you", "desc": "Legally enforceable. Not WhatsApp screenshots." },
-      { "title": "Build a portable reputation", "desc": "Trust Score grows with every gig — a real career asset you take everywhere." },
-      { "title": "Know what you should charge", "desc": "Revenue Intelligence Engine shows your market value based on real data." }
+      { "title": "Get paid in 24–48 hours, not 14–30 days", "desc": "Predictable cash flow means you can focus on creating, not chasing invoices." },
+      { "title": "Digital contracts that actually protect you", "desc": "Legally enforceable agreements. Not WhatsApp screenshots you can't take to court." },
+      { "title": "Build a reputation that follows you", "desc": "Your Trust Score grows with every gig — a portable career asset that unlocks better opportunities." },
+      { "title": "Know your real market value", "desc": "Revenue Intelligence shows what you should charge based on actual market data. Stop undercharging." }
     ]
   },
   "testimonials": {
-    "label": "TESTIMONIALS",
-    "title": "They've Already Experienced It.",
+    "label": "RESULTS",
+    "title": "Brands and Creators Are Already Seeing Results.",
     "items": [
       {
-        "quote": "Before Giggo, 3 days a week were spent following up with creators and making reports. Now everything runs automatically.",
+        "quote": "Before Giggo, 3 days a week were spent following up with creators and making reports. Now everything runs on autopilot.",
         "name": "Riani D.",
         "role": "Brand Manager, FMCG Jakarta",
         "initial": "R"
       },
       {
-        "quote": "I once got ghosted by a creator after paying a Rp 15 million deposit. With Giggo, that's impossible.",
+        "quote": "I once got ghosted by a creator after paying a Rp 15 million deposit. With Giggo's escrow, that's literally impossible.",
         "name": "Bima A.",
         "role": "Founder, D2C Skincare Bandung",
         "initial": "B"
       },
       {
-        "quote": "Giggo's Revenue Intelligence opened my eyes — I'd been undercharging by 40% of my market value.",
+        "quote": "Giggo's Revenue Intelligence opened my eyes — I'd been undercharging by 40% compared to my market value.",
         "name": "Indira K.",
         "role": "Content Creator, 280K Followers",
         "initial": "I"
       }
     ],
     "stats": [
-      { "value": "Rp 5M+", "label": "Monthly GMV (projected)" },
+      { "value": "200+", "label": "Brands on platform" },
       { "value": "65%+", "label": "90-day creator retention" },
       { "value": "NPS 50+", "label": "Brand satisfaction score" }
     ]
@@ -239,19 +239,19 @@
     "label": "FAQ",
     "title": "Frequently Asked Questions",
     "items": [
-      { "q": "Is Giggo only for big brands?", "a": "No. There's a free Starter tier for all scales — from SME brands just starting out to enterprises with dozens of campaigns per month." },
-      { "q": "Are creators on Giggo verified?", "a": "Yes. Every creator goes through verification and gets an 8-dimension Trust Score updated after every completed campaign." },
-      { "q": "What if a creator doesn't deliver?", "a": "The escrow system ensures funds aren't released until you approve deliverables. Dispute resolution is documented from day one." },
-      { "q": "Can I bring creators I already work with?", "a": "Absolutely. You can invite existing creators. They get a verified profile, digital contracts, and faster payments." },
-      { "q": "What's the platform fee?", "a": "5–10% of campaign GMV — far lower than the 30–50% overhead of conventional agencies." }
+      { "q": "Is Giggo only for big brands?", "a": "No. Our Starter plan is designed for brands just starting with UGC. Scale up as you grow — from SMEs to enterprises running dozens of campaigns monthly." },
+      { "q": "Are creators on Giggo verified?", "a": "Yes. Every creator goes through verification and gets an 8-dimension Trust Score updated after every completed campaign. You see performance data before you hire." },
+      { "q": "What if a creator doesn't deliver?", "a": "The escrow system ensures funds aren't released until you approve deliverables. Dispute resolution is documented from day one. Your budget is always protected." },
+      { "q": "Can I bring creators I already work with?", "a": "Absolutely. Invite existing creators — they get a verified profile, digital contracts, and faster payments. Better for both sides." },
+      { "q": "What's the platform fee?", "a": "5–10% of campaign GMV — far lower than the 30–50% overhead of conventional agencies. And you get escrow, analytics, and automation included." }
     ]
   },
   "cta": {
-    "title_1": "Your first influencer campaign",
-    "title_2": "that actually works for you",
-    "title_3": "— starts today.",
-    "subtitle": "Every day without Giggo is a day your campaigns are managed through chats and transfers. That can change in 10 minutes.",
-    "button": "Sign Up Free — 10 Minute Setup",
+    "title_1": "Your next campaign",
+    "title_2": "could be live",
+    "title_3": "by tomorrow.",
+    "subtitle": "Every day without Giggo is a day you're managing campaigns through chats and bank transfers. That changes in 10 minutes.",
+    "button": "Start Your Free Campaign",
     "note": "No credit card · Cancel anytime"
   },
   "footer": {
