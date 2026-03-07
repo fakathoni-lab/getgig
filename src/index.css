@@ -122,7 +122,7 @@
   }
 
   .glow-primary {
-    box-shadow: 0 0 40px hsl(148 52% 48% / 0.2), 0 0 80px hsl(148 52% 48% / 0.08);
+    box-shadow: 0 0 40px hsl(120 61% 34% / 0.2), 0 0 80px hsl(120 61% 34% / 0.08);
   }
 
   .decorative-circle {
