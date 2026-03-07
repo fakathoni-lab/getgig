@@ -6,91 +6,91 @@
 
 @layer base {
   :root {
-    --background: 152 40% 98%;
-    --foreground: 152 50% 8%;
+    --background: 120 30% 98%;
+    --foreground: 120 40% 8%;
 
     --card: 0 0% 100%;
-    --card-foreground: 152 50% 8%;
+    --card-foreground: 120 40% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 152 50% 8%;
+    --popover-foreground: 120 40% 8%;
 
-    --primary: 148 52% 48%;
+    --primary: 120 61% 34%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 152 40% 96%;
-    --secondary-foreground: 152 30% 25%;
+    --secondary: 120 30% 96%;
+    --secondary-foreground: 120 30% 25%;
 
-    --muted: 152 20% 96%;
-    --muted-foreground: 152 15% 35%;
+    --muted: 120 20% 96%;
+    --muted-foreground: 120 15% 35%;
 
-    --accent: 152 40% 94%;
-    --accent-foreground: 148 52% 38%;
+    --accent: 120 30% 94%;
+    --accent-foreground: 120 61% 26%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 152 30% 88%;
-    --input: 152 30% 88%;
-    --ring: 148 52% 48%;
+    --border: 120 20% 88%;
+    --input: 120 20% 88%;
+    --ring: 120 61% 34%;
 
     --radius: 0.75rem;
 
-    --section-alt: 152 40% 96%;
+    --section-alt: 120 30% 95%;
     --pain-accent: 0 68% 60%;
     --auth-panel: 235 50% 14%;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 152 50% 8%;
-    --sidebar-primary: 148 52% 48%;
+    --sidebar-foreground: 120 40% 8%;
+    --sidebar-primary: 120 61% 34%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 152 40% 94%;
-    --sidebar-accent-foreground: 152 50% 8%;
-    --sidebar-border: 152 30% 88%;
-    --sidebar-ring: 148 52% 48%;
+    --sidebar-accent: 120 30% 94%;
+    --sidebar-accent-foreground: 120 40% 8%;
+    --sidebar-border: 120 20% 88%;
+    --sidebar-ring: 120 61% 34%;
   }
 
   .dark {
-    --background: 152 30% 6%;
+    --background: 120 25% 6%;
     --foreground: 0 0% 96%;
 
-    --card: 152 20% 10%;
+    --card: 120 20% 10%;
     --card-foreground: 0 0% 96%;
 
-    --popover: 152 20% 10%;
+    --popover: 120 20% 10%;
     --popover-foreground: 0 0% 96%;
 
-    --primary: 148 52% 48%;
+    --primary: 120 61% 34%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 152 20% 14%;
+    --secondary: 120 20% 14%;
     --secondary-foreground: 0 0% 90%;
 
-    --muted: 152 15% 14%;
-    --muted-foreground: 152 10% 55%;
+    --muted: 120 15% 14%;
+    --muted-foreground: 120 10% 55%;
 
-    --accent: 152 30% 15%;
-    --accent-foreground: 148 52% 60%;
+    --accent: 120 25% 15%;
+    --accent-foreground: 120 58% 43%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 152 15% 18%;
-    --input: 152 15% 18%;
-    --ring: 148 52% 48%;
+    --border: 120 15% 18%;
+    --input: 120 15% 18%;
+    --ring: 120 61% 34%;
 
-    --section-alt: 152 20% 10%;
+    --section-alt: 120 20% 10%;
     --pain-accent: 0 68% 55%;
     --auth-panel: 235 50% 14%;
 
-    --sidebar-background: 152 30% 6%;
+    --sidebar-background: 120 25% 6%;
     --sidebar-foreground: 0 0% 96%;
-    --sidebar-primary: 148 52% 48%;
+    --sidebar-primary: 120 61% 34%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 152 20% 14%;
+    --sidebar-accent: 120 20% 14%;
     --sidebar-accent-foreground: 0 0% 96%;
-    --sidebar-border: 152 15% 18%;
-    --sidebar-ring: 148 52% 48%;
+    --sidebar-border: 120 15% 18%;
+    --sidebar-ring: 120 61% 34%;
   }
 }
 
@@ -110,7 +110,7 @@
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-[hsl(140,60%,45%)];
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-[hsl(120,58%,43%)];
   }
 
   .glass-card {
@@ -122,7 +122,7 @@
   }
 
   .glow-primary {
-    box-shadow: 0 0 40px hsl(148 52% 48% / 0.2), 0 0 80px hsl(148 52% 48% / 0.08);
+    box-shadow: 0 0 40px hsl(120 61% 34% / 0.2), 0 0 80px hsl(120 61% 34% / 0.08);
   }
 
   .decorative-circle {
@@ -142,7 +142,7 @@
   }
 
   .trust-dark {
-    background-color: hsl(152 50% 8%);
+    background-color: hsl(120 40% 8%);
     color: hsl(0 0% 96%);
   }
 }
