@@ -49,7 +49,7 @@ const GiggoTrustTier = () => {
                 transition={{ delay: i * 0.1 }}
                 className={`rounded-2xl p-6 border relative overflow-hidden ${
                   style.elite
-                    ? "border-primary/50 bg-primary/10 shadow-[0_0_30px_hsl(148,52%,48%,0.15)]"
+                    ? "border-primary/50 bg-primary/10 shadow-[0_0_30px_hsl(120,61%,34%,0.15)]"
                     : "border-white/10 bg-white/5"
                 }`}
                 style={{ borderTopColor: style.color, borderTopWidth: "3px" }}

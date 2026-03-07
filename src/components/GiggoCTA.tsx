@@ -14,7 +14,7 @@ const GiggoCTA = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-3xl bg-gradient-to-br from-primary to-[hsl(148,52%,38%)] p-12 md:p-16 text-center relative overflow-hidden"
+          className="rounded-3xl bg-gradient-to-br from-primary to-[hsl(120,61%,26%)] p-12 md:p-16 text-center relative overflow-hidden"
         >
           <div className="absolute w-64 h-64 rounded-full bg-white/10 -top-20 -right-20 blur-xl" />
           <div className="absolute w-40 h-40 rounded-full bg-white/5 bottom-0 -left-10 blur-xl" />
