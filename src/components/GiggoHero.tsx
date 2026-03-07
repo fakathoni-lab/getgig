@@ -1,4 +1,4 @@
-import { ArrowRight, Play, TrendingUp, Zap, ShieldCheck } from "lucide-react";
+import { ArrowRight, Play, Zap, ShieldCheck, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -20,7 +20,7 @@ const GiggoHero = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left — Copy */}
           <div className="max-w-xl">
-            {/* Performance badges */}
+            {/* Positioning + urgency badges */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -28,13 +28,10 @@ const GiggoHero = () => {
               className="flex flex-wrap items-center gap-2 mb-8"
             >
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-bold text-accent-foreground">
-                <TrendingUp size={13} /> Performance UGC
+                🌏 {t("hero.positioning")}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-sm">
-                <Zap size={13} className="text-primary" /> 48h Turnaround
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-card border border-border text-xs font-semibold text-foreground shadow-sm">
-                <ShieldCheck size={13} className="text-primary" /> Escrow Protected
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-destructive/10 border border-destructive/20 text-xs font-semibold text-destructive animate-pulse">
+                <Clock size={13} /> {t("hero.urgency_badge")}
               </span>
             </motion.div>
 
@@ -49,16 +46,14 @@ const GiggoHero = () => {
               <span className="text-gradient">{t("hero.headline_2")}</span>
             </motion.h1>
 
-            {/* Subtitle */}
+            {/* Subtitle — single clean sentence */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.16 }}
               className="text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-md"
             >
-              {t("hero.subtitle_1")}{" "}
-              {t("hero.subtitle_2")}{" "}
-              {t("hero.subtitle_3")}
+              {t("hero.subtitle")}
             </motion.p>
 
             {/* CTAs */}
@@ -129,7 +124,7 @@ const GiggoHero = () => {
               />
             </div>
 
-            {/* Floating: ROAS card */}
+            {/* Floating: Delivery speed */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -138,16 +133,16 @@ const GiggoHero = () => {
             >
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center">
-                  <TrendingUp size={20} className="text-primary" />
+                  <Zap size={20} className="text-primary" />
                 </div>
                 <div>
-                  <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wide">Avg. ROAS</p>
-                  <p className="text-lg font-extrabold text-foreground">3.2x</p>
+                  <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wide">Delivery</p>
+                  <p className="text-lg font-extrabold text-foreground">48h</p>
                 </div>
               </div>
             </motion.div>
 
-            {/* Floating: Delivery speed */}
+            {/* Floating: Escrow protected */}
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -156,11 +151,11 @@ const GiggoHero = () => {
             >
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center">
-                  <Zap size={20} className="text-primary" />
+                  <ShieldCheck size={20} className="text-primary" />
                 </div>
                 <div>
-                  <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wide">Delivery</p>
-                  <p className="text-lg font-extrabold text-foreground">48h</p>
+                  <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wide">Escrow</p>
+                  <p className="text-lg font-extrabold text-foreground">100%</p>
                 </div>
               </div>
             </motion.div>
